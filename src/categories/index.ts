@@ -36,11 +36,11 @@ export const categories: Category[] = [
   weaponCatalystExotic, weaponMod, subclassFragment, subclassAspect, subclassSuper,
   subclassGrenade, subclassMelee, subclassClass, subclassMovement, ghostMod, verbs,
   ...([
-    ['weapon-perk-enhanced', 'Weapon Perk Enhanced', 231],
-    ['weapon-trait-origin-enhanced', 'Weapon Trait Origin Enhanced', 233],
-    ['weapon-mod-enhanced', 'Weapon Mod Enhanced', 235],
-  ] as const).map(([id, type, order]) => ({
+    ['weapon-perk-enhanced', 'Weapon Perk Enhanced', 231, 'Weapon Trait Enhanced'],
+    ['weapon-trait-origin-enhanced', 'Weapon Trait Origin Enhanced', 233, 'Weapon Trait Origin'],
+    ['weapon-mod-enhanced', 'Weapon Mod Enhanced', 235, 'Weapon Trait Enhanced'],
+  ] as const).map(([id, type, order, legacyType]) => ({
     ...legacyCategory(id, type, 'Weapons', order),
-    legacyType: 'Weapon Trait Enhanced' as const,
+    legacyType,
   })),
 ].sort((a, b) => a.order - b.order)

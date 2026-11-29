@@ -645,6 +645,8 @@ test('generation separates real enhanced pointers from identical and uncertain D
     assert.equal(items[6].baseHash, 5)
     assert.equal(items[6].dimBaseHash, undefined)
     assert.equal(items[6].categoryId, 'weapon-trait-origin-enhanced')
+    const emittedCategories = JSON.parse(fs.readFileSync('templates/v2/categories.json'))
+    assert.equal(emittedCategories.find(category => category.id === items[6].categoryId).legacyType, 'Weapon Trait Origin')
     assert.deepEqual(items[5].enhancedHashes, [6])
     assert.equal(items[5].enhancedHash, 6)
     const proposals = JSON.parse(fs.readFileSync('templates/v2/aliasProposals.json'))

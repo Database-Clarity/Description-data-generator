@@ -136,7 +136,7 @@
   "label": "Weapon Trait Origin Enhanced",
   "group": "Weapons",
   "order": 233,
-  "legacyType": "Weapon Trait Enhanced"
+  "legacyType": "Weapon Trait Origin"
  },
  {
   "id": "weapon-mod-enhanced",
