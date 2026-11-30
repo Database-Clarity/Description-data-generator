@@ -313,8 +313,10 @@ test('end-to-end v2 writes preserve legacy hashes/categories and propose owner-s
     generateV2(manifest, { 1: 999 }, 'fixture')
     const items = JSON.parse(fs.readFileSync(path.join('templates', 'v2', 'items.json')))
     const emittedCategories = JSON.parse(fs.readFileSync(path.join('templates', 'v2', 'categories.json')))
-    assert.equal(emittedCategories.find(category => category.id === 'weapon-frame-exotic').legacyType, 'Weapon Frame Exotic')
-    assert.equal(Object.hasOwn(emittedCategories.find(category => category.id === 'verbs'), 'legacyType'), false)
+    assert.equal(emittedCategories.find(category => category.id === 'exotic-frame').legacyType, 'Weapon Frame Exotic')
+    assert.equal(emittedCategories.find(category => category.id === 'grenade-ability').label, 'Grenade Abilities')
+    assert.equal(Object.hasOwn(emittedCategories.find(category => category.id === 'keyword'), 'legacyType'), false)
+    assert.equal(emittedCategories.some(category => category.id === 'armor-mod-combat' || category.id === 'combat-mod'), false)
     assert.equal(items[1].enhancedHashes, undefined)
     assert.equal(items[1].enhancedHash, undefined)
     assert.equal(items[2].plugCategoryHash, inventory[2].plug.plugCategoryHash)
@@ -329,10 +331,14 @@ test('end-to-end v2 writes preserve legacy hashes/categories and propose owner-s
       assert.equal(items[hash].itemHash, 10)
       assert.equal(items[hash].itemName, 'Fixture Weapon')
     }
-    assert.equal(items[2].categoryId, 'weapon-frame-exotic')
+    assert.equal(items[2].categoryId, 'exotic-frame')
     const proposal = JSON.parse(fs.readFileSync('templates/v2/aliasProposals.json')).proposals.find(p=>p.basis.exoticFrameOwner === 10)
     assert.deepEqual(proposal.members,[1,2,3])
     assert.equal(proposal.canonical,1)
+    assert.equal(proposal.basis.categoryId, 'exotic-frame')
+    const coverage = JSON.parse(fs.readFileSync('templates/v2/coverage.json')).categories
+    assert.deepEqual(Object.keys(coverage), emittedCategories.map(category => category.id))
+    assert.equal(coverage['exotic-frame'].v2, 3)
     assert.equal(items[200].definitionType, 'DestinyTraitDefinition')
     assert.equal(items[200].inGameDescription, 'Burn')
     assert.equal(items[201], undefined)
@@ -407,7 +413,7 @@ test('generation flattens sandbox owners through same-name frame groups without 
       100: { to: 1, kind: 'sandbox' },
     })
     assert.deepEqual(read('sandboxAliases'), { 100: 2 })
-    assert.equal(read('items')[3].categoryId, 'weapon-frame-enhanced')
+    assert.equal(read('items')[3].categoryId, 'enhanced-frame')
     assert.equal(read('items')[1].categoryId, 'weapon-frame')
   } finally {
     process.chdir(cwd)
@@ -644,7 +650,7 @@ test('generation separates real enhanced pointers from identical and uncertain D
     }
     assert.equal(items[6].baseHash, 5)
     assert.equal(items[6].dimBaseHash, undefined)
-    assert.equal(items[6].categoryId, 'weapon-trait-origin-enhanced')
+    assert.equal(items[6].categoryId, 'enhanced-origin-trait')
     const emittedCategories = JSON.parse(fs.readFileSync('templates/v2/categories.json'))
     assert.equal(emittedCategories.find(category => category.id === items[6].categoryId).legacyType, 'Weapon Trait Origin')
     assert.deepEqual(items[5].enhancedHashes, [6])
@@ -689,7 +695,7 @@ test('notification fallback requires an exact base and keeps exotics and unrelat
     generateV2({ inventoryItem: inventory, plugSet: {}, legacy, extraTypes: {}, trait: {}, sandboxPerk: {} }, {1:2}, 'fixture')
     const items = JSON.parse(fs.readFileSync('templates/v2/items.json'))
     const proposals = JSON.parse(fs.readFileSync('templates/v2/aliasProposals.json'))
-    assert.equal(items[2].categoryId, 'weapon-trait-origin-enhanced')
+    assert.equal(items[2].categoryId, 'enhanced-origin-trait')
     assert.equal(items[2].baseHash, 1)
     assert.equal(items[2].dimBaseHash, undefined)
     assert.deepEqual(items[1].enhancedHashes, [2])
@@ -776,7 +782,7 @@ test('exotic firing modes and enhanced-looking plugs use existing exotic categor
   assert.ok(categories.every(category => !category.id.includes('enhanced-exotic') && category.id !== 'weapon-trait-origin-exotic'))
   const items = JSON.parse(fs.readFileSync(new URL('../templates/v2/items.json', import.meta.url)))
   for (const hash of [2206869417, 4152458172]) {
-    assert.equal(items[hash].categoryId, 'weapon-perk-exotic')
+    assert.equal(items[hash].categoryId, 'exotic-weapon-part')
     assert.equal(items[hash].itemName, 'Revision Zero')
   }
 })

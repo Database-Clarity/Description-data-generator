@@ -1,21 +1,21 @@
 [
  {
-  "id": "armor-trait-exotic",
-  "label": "Armor Trait Exotic",
+  "id": "exotic-armor",
+  "label": "Exotic Armor",
   "group": "Armor",
   "order": 10,
   "legacyType": "Armor Trait Exotic"
  },
  {
-  "id": "armor-trait-exotic-class-item",
-  "label": "Exotic Class Item Perks",
+  "id": "exotic-class-item",
+  "label": "Exotic Class Items",
   "group": "Armor",
   "order": 11,
   "legacyType": "Exotic Class Item Perk"
  },
  {
-  "id": "armor-mod-general",
-  "label": "Armor Mod General",
+  "id": "armor-mod",
+  "label": "Armor Mods",
   "group": "Armor",
   "order": 20,
   "legacyType": "Armor Mod General"
@@ -27,182 +27,175 @@
   "order": 25
  },
  {
-  "id": "armor-mod-combat",
-  "label": "Armor Mod Combat",
-  "group": "Armor",
-  "order": 30,
-  "legacyType": "Armor Mod Combat"
- },
- {
-  "id": "armor-mod-activity",
-  "label": "Armor Mod Activity",
+  "id": "activity-mod",
+  "label": "Activity Mods",
   "group": "Armor",
   "order": 40,
   "legacyType": "Armor Mod Activity"
  },
  {
-  "id": "armor-mod-seasonal",
-  "label": "Armor Mod Seasonal",
+  "id": "artifact-perk",
+  "label": "Artifact Perks",
   "group": "Armor",
   "order": 50,
   "legacyType": "Armor Mod Seasonal"
  },
  {
-  "id": "weapon-perk",
-  "label": "Weapon Perk",
+  "id": "weapon-part",
+  "label": "Weapon Parts",
   "group": "Weapons",
   "order": 100,
   "legacyType": "Weapon Perk"
  },
  {
-  "id": "weapon-perk-exotic",
-  "label": "Weapon Perk Exotic",
+  "id": "exotic-weapon-part",
+  "label": "Exotic Weapon Parts",
   "group": "Weapons",
   "order": 110,
   "legacyType": "Weapon Perk Exotic"
  },
  {
   "id": "weapon-trait",
-  "label": "Weapon Trait",
+  "label": "Weapon Traits",
   "group": "Weapons",
   "order": 120,
   "legacyType": "Weapon Trait"
  },
  {
-  "id": "weapon-trait-exotic",
-  "label": "Weapon Trait Exotic",
+  "id": "exotic-weapon-trait",
+  "label": "Exotic Weapon Traits",
   "group": "Weapons",
   "order": 130,
   "legacyType": "Weapon Trait Exotic"
  },
  {
-  "id": "weapon-trait-origin",
-  "label": "Weapon Trait Origin",
+  "id": "origin-trait",
+  "label": "Origin Traits",
   "group": "Weapons",
   "order": 140,
   "legacyType": "Weapon Trait Origin"
  },
  {
-  "id": "weapon-trait-enhanced",
-  "label": "Weapon Trait Enhanced",
+  "id": "enhanced-weapon-trait",
+  "label": "Enhanced Weapon Traits",
   "group": "Weapons",
   "order": 160,
   "legacyType": "Weapon Trait Enhanced"
  },
  {
   "id": "weapon-frame",
-  "label": "Weapon Frame",
+  "label": "Weapon Frames",
   "group": "Weapons",
   "order": 180,
   "legacyType": "Weapon Frame"
  },
  {
-  "id": "weapon-frame-exotic",
-  "label": "Weapon Frame Exotic",
+  "id": "exotic-frame",
+  "label": "Exotic Frames",
   "group": "Weapons",
   "order": 190,
   "legacyType": "Weapon Frame Exotic"
  },
  {
-  "id": "weapon-frame-enhanced",
-  "label": "Weapon Frame Enhanced",
+  "id": "enhanced-frame",
+  "label": "Enhanced Frames",
   "group": "Weapons",
   "order": 200,
   "legacyType": "Weapon Frame Enhanced"
  },
  {
-  "id": "weapon-catalyst-exotic",
-  "label": "Weapon Catalyst Exotic",
+  "id": "exotic-catalyst",
+  "label": "Exotic Catalysts",
   "group": "Weapons",
   "order": 220,
   "legacyType": "Weapon Catalyst Exotic"
  },
  {
   "id": "weapon-mod",
-  "label": "Weapon Mod",
+  "label": "Weapon Mods",
   "group": "Weapons",
   "order": 230,
   "legacyType": "Weapon Mod"
  },
  {
-  "id": "weapon-perk-enhanced",
-  "label": "Weapon Perk Enhanced",
+  "id": "enhanced-weapon-part",
+  "label": "Enhanced Weapon Parts",
   "group": "Weapons",
   "order": 231,
   "legacyType": "Weapon Trait Enhanced"
  },
  {
-  "id": "weapon-trait-origin-enhanced",
-  "label": "Weapon Trait Origin Enhanced",
+  "id": "enhanced-origin-trait",
+  "label": "Enhanced Origin Traits",
   "group": "Weapons",
   "order": 233,
   "legacyType": "Weapon Trait Origin"
  },
  {
-  "id": "weapon-mod-enhanced",
-  "label": "Weapon Mod Enhanced",
+  "id": "enhanced-weapon-mod",
+  "label": "Enhanced Weapon Mods",
   "group": "Weapons",
   "order": 235,
   "legacyType": "Weapon Trait Enhanced"
  },
  {
-  "id": "subclass-fragment",
-  "label": "Subclass Fragment",
+  "id": "fragment",
+  "label": "Fragments",
   "group": "Subclasses",
   "order": 300,
   "legacyType": "Subclass Fragment"
  },
  {
-  "id": "subclass-aspect",
-  "label": "Subclass Aspect",
+  "id": "aspect",
+  "label": "Aspects",
   "group": "Subclasses",
   "order": 310,
   "legacyType": "Subclass Aspect"
  },
  {
-  "id": "subclass-super",
-  "label": "Subclass Super",
+  "id": "super",
+  "label": "Supers",
   "group": "Subclasses",
   "order": 320,
   "legacyType": "Subclass Super"
  },
  {
-  "id": "subclass-grenade",
-  "label": "Subclass Grenade",
+  "id": "grenade-ability",
+  "label": "Grenade Abilities",
   "group": "Subclasses",
   "order": 330,
   "legacyType": "Subclass Grenade"
  },
  {
-  "id": "subclass-melee",
-  "label": "Subclass Melee",
+  "id": "melee-ability",
+  "label": "Melee Abilities",
   "group": "Subclasses",
   "order": 340,
   "legacyType": "Subclass Melee"
  },
  {
-  "id": "subclass-class",
-  "label": "Subclass Class",
+  "id": "class-ability",
+  "label": "Class Abilities",
   "group": "Subclasses",
   "order": 350,
   "legacyType": "Subclass Class"
  },
  {
-  "id": "subclass-movement",
-  "label": "Subclass Movement",
+  "id": "movement-ability",
+  "label": "Movement Abilities",
   "group": "Subclasses",
   "order": 360,
   "legacyType": "Subclass Movement"
  },
  {
-  "id": "verbs",
-  "label": "Subclass Verbs and Keywords",
+  "id": "keyword",
+  "label": "Keywords",
   "group": "Subclasses",
   "order": 370
  },
  {
   "id": "ghost-mod",
-  "label": "Ghost Mod",
+  "label": "Ghost Mods",
   "group": "Ghost",
   "order": 400,
   "legacyType": "Ghost Mod"

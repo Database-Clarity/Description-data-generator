@@ -6,6 +6,7 @@ import { derivePairings, isEnhanced, weaponCategory } from './pairing.js'
 import { associateSandbox } from './sandbox.js'
 import { pairingUrl } from './fetch.js'
 import { groupFrames, Alias } from './frames.js'
+import { prepareCategoryOutput } from './categoryKeys.js'
 
 export function generateV2(manifest: Manifest, dim: Record<string, number>, version: string) {
   let pairing = derivePairings(manifest.inventoryItem, manifest.plugSet, dim)
@@ -107,13 +108,15 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
     if (aliases[hash]) throw new Error(`Duplicate alias hash ${hash}`)
     aliases[hash] = { to: frames.aliases[owner]?.to ?? owner, kind: 'sandbox' }
   }
+  // Pairing, frame grouping, and proposal construction use historical category IDs.
+  const proposals = aliasProposals(items, manifest.inventoryItem, aliases, manifest.plugSet)
+  const { outputCategories, outputCoverage } = prepareCategoryOutput(categories, items, coverage, proposals)
+
   fs.mkdirSync('./templates/v2', { recursive: true })
   const write = (name: string, value: unknown) =>
     fs.writeFileSync(`./templates/v2/${name}.json`, JSON.stringify(value, undefined, 1) + '\n')
-  write('aliasProposals', aliasProposals(items, manifest.inventoryItem, aliases, manifest.plugSet))
-  write('categories', categories.map(({ id, label, group, order, legacyType }) => ({
-    id, label, group, order, legacyType,
-  })))
+  write('aliasProposals', proposals)
+  write('categories', outputCategories)
   write('items', items)
   write('sandboxAliases', sandbox.aliases)
   write('sandboxConflicts', sandbox.conflicts)
@@ -121,11 +124,11 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
   write('coverage', {
     manifestVersion: version,
     pairingSource: pairingUrl,
-    categories: coverage,
+    categories: outputCoverage,
     pairing: { ...pairing.report, inputPairs: pairing.report.paired, paired: realEnhancedPairs, nonEnhancedDimPairs },
     sandbox: sandbox.report,
     frames: frames.report,
   })
-  console.log('v2 category coverage (legacy -> v2):', coverage)
+  console.log('v2 category coverage (legacy -> v2):', outputCoverage)
   console.log(`v2: ${Object.keys(items).length} items, ${realEnhancedPairs} enhanced pairs, ${sandbox.report.aliases} sandbox aliases`)
 }

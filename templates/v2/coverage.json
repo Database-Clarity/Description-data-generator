@@ -2,15 +2,15 @@
  "manifestVersion": "245114.26.10.13.2000-1-bnet.66137",
  "pairingSource": "https://raw.githubusercontent.com/DestinyItemManager/d2-additional-info/master/output/trait-to-enhanced-trait.json",
  "categories": {
-  "armor-trait-exotic": {
+  "exotic-armor": {
    "legacy": 138,
    "v2": 138
   },
-  "armor-trait-exotic-class-item": {
+  "exotic-class-item": {
    "legacy": 0,
    "v2": 36
   },
-  "armor-mod-general": {
+  "armor-mod": {
    "legacy": 322,
    "v2": 322
   },
@@ -18,23 +18,19 @@
    "legacy": 0,
    "v2": 112
   },
-  "armor-mod-combat": {
-   "legacy": 0,
-   "v2": 0
-  },
-  "armor-mod-activity": {
+  "activity-mod": {
    "legacy": 74,
    "v2": 74
   },
-  "armor-mod-seasonal": {
+  "artifact-perk": {
    "legacy": 152,
    "v2": 152
   },
-  "weapon-perk": {
+  "weapon-part": {
    "legacy": 213,
    "v2": 223
   },
-  "weapon-perk-exotic": {
+  "exotic-weapon-part": {
    "legacy": 31,
    "v2": 31
   },
@@ -42,15 +38,15 @@
    "legacy": 234,
    "v2": 234
   },
-  "weapon-trait-exotic": {
+  "exotic-weapon-trait": {
    "legacy": 134,
    "v2": 134
   },
-  "weapon-trait-origin": {
+  "origin-trait": {
    "legacy": 92,
    "v2": 92
   },
-  "weapon-trait-enhanced": {
+  "enhanced-weapon-trait": {
    "legacy": 224,
    "v2": 228
   },
@@ -58,15 +54,15 @@
    "legacy": 83,
    "v2": 84
   },
-  "weapon-frame-exotic": {
+  "exotic-frame": {
    "legacy": 185,
    "v2": 185
   },
-  "weapon-frame-enhanced": {
+  "enhanced-frame": {
    "legacy": 189,
    "v2": 232
   },
-  "weapon-catalyst-exotic": {
+  "exotic-catalyst": {
    "legacy": 162,
    "v2": 162
   },
@@ -74,47 +70,47 @@
    "legacy": 50,
    "v2": 50
   },
-  "weapon-perk-enhanced": {
+  "enhanced-weapon-part": {
    "legacy": 111,
    "v2": 111
   },
-  "weapon-trait-origin-enhanced": {
+  "enhanced-origin-trait": {
    "legacy": 88,
    "v2": 91
   },
-  "weapon-mod-enhanced": {
+  "enhanced-weapon-mod": {
    "legacy": 0,
    "v2": 45
   },
-  "subclass-fragment": {
+  "fragment": {
    "legacy": 99,
    "v2": 99
   },
-  "subclass-aspect": {
+  "aspect": {
    "legacy": 60,
    "v2": 60
   },
-  "subclass-super": {
+  "super": {
    "legacy": 30,
    "v2": 30
   },
-  "subclass-grenade": {
+  "grenade-ability": {
    "legacy": 45,
    "v2": 45
   },
-  "subclass-melee": {
+  "melee-ability": {
    "legacy": 41,
    "v2": 41
   },
-  "subclass-class": {
+  "class-ability": {
    "legacy": 42,
    "v2": 42
   },
-  "subclass-movement": {
+  "movement-ability": {
    "legacy": 58,
    "v2": 58
   },
-  "verbs": {
+  "keyword": {
    "legacy": 0,
    "v2": 35
   },
