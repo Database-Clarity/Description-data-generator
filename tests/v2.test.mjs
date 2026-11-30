@@ -120,6 +120,22 @@ test('legacy selection uses legacyType independently of a presentation label', (
   assert.deepEqual(category.select(manifest).map(item => item.hash), [1])
 })
 
+test('v2 generation rejects a populated retired Combat Mods category before writing files', () => {
+  const inventoryItem = byHash(plug(1, 'Combat Mod'))
+  const legacy = { 1: { hash: 1, type: 'Armor Mod Combat', appearsOn: [] } }
+  const cwd = process.cwd()
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'retired-category-'))
+  try {
+    process.chdir(dir)
+    assert.throws(() => generateV2({ inventoryItem, legacy, plugSet: {}, extraTypes: {}, trait: {}, sandboxPerk: {} }, {}, 'fixture'),
+      /Retired category armor-mod-combat contains 1 items/)
+    assert.equal(fs.existsSync('templates'), false)
+  } finally {
+    process.chdir(cwd)
+    fs.rmSync(dir, { recursive: true })
+  }
+})
+
 test('pairing is exact, distinguishes prefix names, and requires a verified alias group for duplicate bases', () => {
   const inventory = byHash(plug(1, 'Rampage'), plug(2, 'Rampage Plus'),
     plug(3, 'Rampage Plus', 'Enhanced Trait', 3), plug(4, 'Rampage Plus'))

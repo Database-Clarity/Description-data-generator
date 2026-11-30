@@ -79,13 +79,17 @@ intrinsic mapping. Non-enhanced DIM twins retain provenance as `dimBaseHash`, no
 `baseHash`; their bases do not receive enhanced pointers. Coverage separates
 `paired` real enhancements from `nonEnhancedDimPairs`.
 
-For a reproducible Phase A audit, set `ALIAS_AUDIT_DIR` to a directory containing
-the pinned `manifest.json`, run `npm run check:v2`, then
+The Phase A and other one-off category audits in `tests/` use historical category
+keys and labels. Run them from the historical revision they verify, up to and
+including `8b10cb9` before the category-key rename.
+
+For a reproducible Phase A audit at that revision, set `ALIAS_AUDIT_DIR` to a
+directory containing the pinned `manifest.json`, run `npm run check:v2`, then
 `node tests\audit-alias-groups.mjs`. It generates before/after outputs only in that
 directory, using `a2692d5` as the baseline (`ALIAS_BASE_REF` overrides it), and
 records every changed item in `parity.json`. It does not refresh checked-in outputs.
 
-## Sandbox and verbs
+## Sandbox and keywords
 
 Legendary weapon frames across the base/enhanced frame categories share one tooltip when their names
 match after trimming and case folding; icons do not matter. The canonical member
@@ -104,7 +108,7 @@ differences cannot all be represented by one shared alias. Unselected manifest
 items (weapons, quests, cosmetics, etc.) do not create new tooltips just because
 they reference a sandbox perk.
 
-The `verbs` category uses `DestinyTraitDefinition` entries with
+The `keyword` category uses `DestinyTraitDefinition` entries with
 `displayHint: "keyword"` and nonempty descriptions. These are real hashes, including
 Scorch, Blind and **Jolted** (Bungie's name for Jolt). No invented or reserved IDs
 are needed. `definitionType` identifies inventory vs trait hashes.
@@ -127,7 +131,9 @@ changes, so the before/after run is the compatibility baseline.
 includes the set, count and perk name. Existing set-conversion selector entries remain in the
 catalog with `hiddenFromEditor: true`; that flag is editor-only and must not enter exports.
 
-After generation, `node tests/setbonus-parity.mjs <pre-change-commit> <evidence-json-path>`
-checks every set bonus against the current manifest and lists every added/changed hash.
+On the historical set-bonus revision being verified, generate against the pinned
+manifest, then run `node tests/setbonus-parity.mjs <pre-change-commit> <evidence-json-path>`.
+Use revisions from before the category-key rename so the script can compare every
+set bonus and list each added or changed hash.
 Consumers must look up Clarity text using `setPerks[].sandboxPerkHash`, rather than an armour
 item or selector hash. No new text exists until editors create the corresponding tooltips.
