@@ -7,6 +7,7 @@ import { associateSandbox } from './sandbox.js'
 import { pairingUrl } from './fetch.js'
 import { groupFrames, Alias } from './frames.js'
 import { prepareCategoryOutput } from './categoryKeys.js'
+import { currentArtifacts } from './artifacts.js'
 
 export function generateV2(manifest: Manifest, dim: Record<string, number>, version: string) {
   let pairing = derivePairings(manifest.inventoryItem, manifest.plugSet, dim)
@@ -116,7 +117,9 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
   const write = (name: string, value: unknown) =>
     fs.writeFileSync(`./templates/v2/${name}.json`, JSON.stringify(value, undefined, 1) + '\n')
   write('aliasProposals', proposals)
-  write('categories', outputCategories)
+  const artifacts = currentArtifacts(manifest, items)
+  write('categories', outputCategories.map(category =>
+    category.id === 'artifact-perk' ? { ...category, artifacts } : category))
   write('items', items)
   write('sandboxAliases', sandbox.aliases)
   write('sandboxConflicts', sandbox.conflicts)

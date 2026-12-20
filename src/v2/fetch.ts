@@ -1,4 +1,4 @@
-import { DisplayDefinition, Manifest } from './types.js'
+import { DisplayDefinition, Manifest, SeasonDefinition } from './types.js'
 
 export const pairingUrl = 'https://raw.githubusercontent.com/DestinyItemManager/d2-additional-info/master/output/trait-to-enhanced-trait.json'
 
@@ -56,6 +56,14 @@ export function parseItemSets(value: unknown): NonNullable<Manifest['equipableIt
   return sets
 }
 
+/** Seasons with their number, which orders artifacts. A season without one (unannounced) is kept without it. */
+export function parseSeasons(value: unknown): Record<string, SeasonDefinition> {
+  return Object.fromEntries(Object.entries(parseDefinitions(value)).map(([hash, definition]) => {
+    const { seasonNumber } = (value as Record<string, { seasonNumber?: unknown }>)[hash]
+    return [hash, typeof seasonNumber === 'number' ? { ...definition, seasonNumber } : definition]
+  }))
+}
+
 export function parsePairings(value: unknown): Record<string, number> {
   if (!isRecord(value)) throw new Error('Expected DIM base-to-enhanced hash map')
   const pairs: Record<string, number> = {}
@@ -83,11 +91,12 @@ export async function fetchSupplemental() {
     return `https://www.bungie.net${path}`
   }
   const table = async (name: string) => parseDefinitions(await fetchJson(tableUrl(englishPaths, name)))
-  const [sandboxPerk, trait, dim, equipableItemSet] = await Promise.all([
+  const [sandboxPerk, trait, dim, equipableItemSet, season] = await Promise.all([
     table('DestinySandboxPerkDefinition'),
     table('DestinyTraitDefinition'),
     fetchJson(pairingUrl).then(parsePairings),
     fetchJson(tableUrl(englishPaths, 'DestinyEquipableItemSetDefinition')).then(parseItemSets),
+    fetchJson(tableUrl(englishPaths, 'DestinySeasonDefinition')).then(parseSeasons),
   ])
-  return { sandboxPerk, trait, dim, equipableItemSet, version: metadata.Response.version }
+  return { sandboxPerk, trait, dim, equipableItemSet, season, version: metadata.Response.version }
 }

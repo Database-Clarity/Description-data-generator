@@ -75,6 +75,7 @@ export type PerkDataList = {
     sandboxPerk: supplemental.sandboxPerk,
     trait: supplemental.trait,
     equipableItemSet: supplemental.equipableItemSet,
+    season: supplemental.season,
     extraTypes: {},
   }, supplemental.dim, supplemental.version)
 

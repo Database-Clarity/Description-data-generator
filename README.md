@@ -19,6 +19,10 @@ Network failures or invalid supplemental data fail the run explicitly.
 - `templates/v2/categories.json`: category metadata for supported in-game groupings; exotic enhanced placeholders are excluded.
   `legacyType` is the exact converter perk type used by core export; genuinely new
   categories such as verbs omit it. Labels are presentation text, not export mappings.
+  The `artifact-perk` category also lists `artifacts`: each current (socketed) artifact's
+  `hash`, `name`, `icon`, and the `perks` its sockets offer. The list order is newest first,
+  by the `seasonNumber` of the artifact's season; an artifact without a known season number
+  comes first, and ties go by name, then hash. Perks of no current artifact are in no list.
 - `templates/v2/items.json`: object keyed by real inventory/trait hash; includes
   `name`, `icon` when available, `categoryId`, and `inGameDescription` for Bungie drift.
   Inventory plugs include `plugCategoryHash` for alias-decision revalidation.

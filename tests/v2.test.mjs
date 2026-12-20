@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { categories } from '../generator/categories/index.js'
-import { fetchJson, fetchSupplemental, parseDefinitions, parsePairings } from '../generator/v2/fetch.js'
+import { fetchJson, fetchSupplemental, parseDefinitions, parsePairings, parseSeasons } from '../generator/v2/fetch.js'
 import { generateV2 } from '../generator/v2/generate.js'
 import { legacyCategory, legacyOwner } from '../generator/v2/legacyCategory.js'
 import { derivePairings, isEnhanced, weaponCategory } from '../generator/v2/pairing.js'
@@ -14,6 +14,7 @@ import { groupFrames } from '../generator/v2/frames.js'
 import { generateNames, nameLanguages, namesFor } from '../generator/v2/names.js'
 import { armorMods } from '../generator/filters/armorMod.js'
 import { artifactMods, isCurrentArtifact } from '../generator/filters/artifactMod.js'
+import { currentArtifacts } from '../generator/v2/artifacts.js'
 
 function plug(hash, name, type = 'Trait', tierType = 2) {
   return {
@@ -873,6 +874,32 @@ test('current artifacts are the socketed Artifact items; their perks are listed 
     [500, 600, ...owners.map((_, index) => 1000 + index)])
   assert.ok(Object.values(data).every(perk => perk.type === 'Armor Mod Seasonal'))
   assert.deepEqual([...data[500].appearsOn], ['Artifact'])
+})
+
+test('artifacts list their perks newest season first; a new artifact needs no code change', () => {
+  const perk = (hash) => mod(hash, `Perk ${hash}`, 'Artifact Perk', 'artifact_perks')
+  const artifact = (hash, name, seasonHash, ...perks) => ({
+    hash, itemTypeDisplayName: 'Artifact', seasonHash,
+    displayProperties: { name, icon: `/${hash}.jpg` }, sockets: { socketEntries: [socket(...perks)] },
+  })
+  const inventoryItem = byHash(
+    artifact(10, 'Old', 1, 100, 101), artifact(11, 'New', 2, 101, 102),
+    artifact(12, 'Invented', 3, 101, 103), // a later season than any other
+    artifact(13, 'Unknown Season', 99, 104), artifact(14, 'No Season', undefined, 104),
+    artifact(16, 'Tie B', 1, 100), artifact(15, 'Tie A', 1, 100),
+    artifact(17, 'No Listed Perk', 3, 900, 901),
+    { hash: 18, itemTypeDisplayName: 'Artifact', displayProperties: { name: 'Past' }, sockets: { socketEntries: [] } },
+    perk(100), perk(101), perk(102), perk(103), perk(104), perk(900), plug(901, 'Not A Perk'),
+  )
+  const items = Object.fromEntries([100, 101, 102, 103, 104, 901].map(hash => [hash, { hash }]))
+  const season = parseSeasons(Object.fromEntries([1, 2, 3].map(hash =>
+    [hash, { hash, seasonNumber: 20 + hash, displayProperties: { name: `Season ${hash}`, description: '' } }])))
+  const artifacts = currentArtifacts({ inventoryItem, plugSet: {}, season }, items)
+  assert.deepEqual(artifacts.map(({ name, perks }) => [name, perks]), [
+    ['No Season', [104]], ['Unknown Season', [104]], ['Invented', [101, 103]], ['New', [101, 102]],
+    ['Old', [100, 101]], ['Tie A', [100]], ['Tie B', [100]],
+  ])
+  assert.equal(artifacts[2].icon, '/12.jpg')
 })
 
 test('exotic class item perks derive signatures from initial sockets, with structural owners and unknown columns', () => {

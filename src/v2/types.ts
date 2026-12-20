@@ -9,6 +9,10 @@ export interface DisplayDefinition {
   redacted?: boolean
 }
 
+export interface SeasonDefinition extends DisplayDefinition {
+  seasonNumber?: number
+}
+
 export interface Manifest {
   inventoryItem: InventoryItems
   plugSet: PlugSets
@@ -16,6 +20,7 @@ export interface Manifest {
   sandboxPerk: Record<string, DisplayDefinition>
   trait: Record<string, DisplayDefinition>
   equipableItemSet?: Record<string, DisplayDefinition & { setPerks: { requiredSetCount: number; sandboxPerkHash: number }[] }>
+  season?: Record<string, SeasonDefinition>
   extraTypes: Record<string, string>
 
 }
@@ -43,6 +48,14 @@ export interface Item {
   pieceCount?: 2 | 4
   hiddenFromEditor?: boolean
   definitionType: 'DestinyInventoryItemDefinition' | 'DestinyTraitDefinition' | 'DestinySandboxPerkDefinition'
+}
+
+/** A current artifact and the artifact perks its sockets offer (categories.json, newest artifact first). */
+export interface Artifact {
+  hash: number
+  name: string
+  icon?: string
+  perks: number[]
 }
 
 export interface Category {
