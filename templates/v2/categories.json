@@ -4,34 +4,50 @@
   "label": "Exotic Armor",
   "group": "Armor",
   "order": 10,
-  "legacyType": "Armor Trait Exotic"
+  "legacyType": "Armor Trait Exotic",
+  "icons": [
+   "992e92e72add7c4b.exotic-armor.bin"
+  ]
  },
  {
   "id": "exotic-class-item",
   "label": "Exotic Class Items",
   "group": "Armor",
   "order": 11,
-  "legacyType": "Exotic Class Item Perk"
+  "legacyType": "Exotic Class Item Perk",
+  "icons": [
+   "4c9acba1d664ee59.exotic-class-item.bin",
+   "992e92e72add7c4b.exotic-armor.bin"
+  ]
  },
  {
   "id": "armor-mod",
   "label": "Armor Mods",
   "group": "Armor",
   "order": 20,
-  "legacyType": "Armor Mod General"
+  "legacyType": "Armor Mod General",
+  "icons": [
+   "66978cbeaa5f2794.armor-mod.bin"
+  ]
  },
  {
   "id": "armor-set-bonus",
   "label": "Armor Set Bonuses",
   "group": "Armor",
-  "order": 25
+  "order": 25,
+  "icons": [
+   "42c751b2b498ab37.armor-set-bonus.bin"
+  ]
  },
  {
   "id": "activity-mod",
   "label": "Activity Mods",
   "group": "Armor",
   "order": 40,
-  "legacyType": "Armor Mod Activity"
+  "legacyType": "Armor Mod Activity",
+  "icons": [
+   "29ada1d905f468c5.activity-mod.bin"
+  ]
  },
  {
   "id": "artifact-perk",
@@ -236,6 +252,9 @@
      4232817863
     ]
    }
+  ],
+  "icons": [
+   "affc5bcda3d8422f.artifact-perk.bin"
   ]
  },
  {
@@ -243,159 +262,244 @@
   "label": "Weapon Parts",
   "group": "Weapons",
   "order": 100,
-  "legacyType": "Weapon Perk"
+  "legacyType": "Weapon Perk",
+  "icons": [
+   "fcf139e74edf1502.weapon-part.bin"
+  ]
  },
  {
   "id": "exotic-weapon-part",
   "label": "Exotic Weapon Parts",
   "group": "Weapons",
   "order": 110,
-  "legacyType": "Weapon Perk Exotic"
+  "legacyType": "Weapon Perk Exotic",
+  "icons": [
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "fcf139e74edf1502.weapon-part.bin"
+  ]
  },
  {
   "id": "weapon-trait",
   "label": "Weapon Traits",
   "group": "Weapons",
   "order": 120,
-  "legacyType": "Weapon Trait"
+  "legacyType": "Weapon Trait",
+  "icons": [
+   "5ef0af97f884004c.weapon-trait.bin",
+   "fcf139e74edf1502.weapon-part.bin"
+  ]
  },
  {
   "id": "exotic-weapon-trait",
   "label": "Exotic Weapon Traits",
   "group": "Weapons",
   "order": 130,
-  "legacyType": "Weapon Trait Exotic"
+  "legacyType": "Weapon Trait Exotic",
+  "icons": [
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "5ef0af97f884004c.weapon-trait.bin",
+   "ddc5d08ba644a402.exotic-weapon-trait.bin"
+  ]
  },
  {
   "id": "origin-trait",
   "label": "Origin Traits",
   "group": "Weapons",
   "order": 140,
-  "legacyType": "Weapon Trait Origin"
+  "legacyType": "Weapon Trait Origin",
+  "icons": [
+   "23fa05669b7263c0.origin-trait.bin"
+  ]
  },
  {
   "id": "enhanced-weapon-trait",
   "label": "Enhanced Weapon Traits",
   "group": "Weapons",
   "order": 160,
-  "legacyType": "Weapon Trait Enhanced"
+  "legacyType": "Weapon Trait Enhanced",
+  "icons": [
+   "5ef0af97f884004c.weapon-trait.bin",
+   "fcf139e74edf1502.weapon-part.bin"
+  ]
  },
  {
   "id": "weapon-frame",
   "label": "Weapon Frames",
   "group": "Weapons",
   "order": 180,
-  "legacyType": "Weapon Frame"
+  "legacyType": "Weapon Frame",
+  "icons": [
+   "256c3241911d21b1.weapon-frame.bin",
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "ddc5d08ba644a402.exotic-weapon-trait.bin"
+  ]
  },
  {
   "id": "exotic-frame",
   "label": "Exotic Frames",
   "group": "Weapons",
   "order": 190,
-  "legacyType": "Weapon Frame Exotic"
+  "legacyType": "Weapon Frame Exotic",
+  "icons": [
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "5cc75d43b803dc1b.exotic-frame.bin",
+   "ddc5d08ba644a402.exotic-weapon-trait.bin"
+  ]
  },
  {
   "id": "enhanced-frame",
   "label": "Enhanced Frames",
   "group": "Weapons",
   "order": 200,
-  "legacyType": "Weapon Frame Enhanced"
+  "legacyType": "Weapon Frame Enhanced",
+  "icons": [
+   "256c3241911d21b1.weapon-frame.bin",
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "ddc5d08ba644a402.exotic-weapon-trait.bin"
+  ]
  },
  {
   "id": "exotic-catalyst",
   "label": "Exotic Catalysts",
   "group": "Weapons",
   "order": 220,
-  "legacyType": "Weapon Catalyst Exotic"
+  "legacyType": "Weapon Catalyst Exotic",
+  "icons": [
+   "4a18f1af070168c9.exotic-weapon-part.bin",
+   "5cc75d43b803dc1b.exotic-frame.bin",
+   "5ef0af97f884004c.weapon-trait.bin",
+   "c2cc67b6760df137.exotic-catalyst.bin",
+   "ddc5d08ba644a402.exotic-weapon-trait.bin"
+  ]
  },
  {
   "id": "weapon-mod",
   "label": "Weapon Mods",
   "group": "Weapons",
   "order": 230,
-  "legacyType": "Weapon Mod"
+  "legacyType": "Weapon Mod",
+  "icons": [
+   "66978cbeaa5f2794.armor-mod.bin",
+   "6ca09204e2426ec3.weapon-mod.bin"
+  ]
  },
  {
   "id": "enhanced-weapon-part",
   "label": "Enhanced Weapon Parts",
   "group": "Weapons",
   "order": 231,
-  "legacyType": "Weapon Trait Enhanced"
+  "legacyType": "Weapon Trait Enhanced",
+  "icons": [
+   "fcf139e74edf1502.weapon-part.bin"
+  ]
  },
  {
   "id": "enhanced-origin-trait",
   "label": "Enhanced Origin Traits",
   "group": "Weapons",
   "order": 233,
-  "legacyType": "Weapon Trait Origin"
+  "legacyType": "Weapon Trait Origin",
+  "icons": [
+   "23fa05669b7263c0.origin-trait.bin"
+  ]
  },
  {
   "id": "enhanced-weapon-mod",
   "label": "Enhanced Weapon Mods",
   "group": "Weapons",
   "order": 235,
-  "legacyType": "Weapon Trait Enhanced"
+  "legacyType": "Weapon Trait Enhanced",
+  "icons": [
+   "17895813dedd0142.enhanced-weapon-mod.bin"
+  ]
  },
  {
   "id": "fragment",
   "label": "Fragments",
   "group": "Subclasses",
   "order": 300,
-  "legacyType": "Subclass Fragment"
+  "legacyType": "Subclass Fragment",
+  "icons": [
+   "1ece3c337bef814f.fragment.bin"
+  ]
  },
  {
   "id": "aspect",
   "label": "Aspects",
   "group": "Subclasses",
   "order": 310,
-  "legacyType": "Subclass Aspect"
+  "legacyType": "Subclass Aspect",
+  "icons": [
+   "4b35c5180be11f3d.aspect.bin"
+  ]
  },
  {
   "id": "super",
   "label": "Supers",
   "group": "Subclasses",
   "order": 320,
-  "legacyType": "Subclass Super"
+  "legacyType": "Subclass Super",
+  "icons": [
+   "acbf6c7a4244c1e3.super.bin"
+  ]
  },
  {
   "id": "grenade-ability",
   "label": "Grenade Abilities",
   "group": "Subclasses",
   "order": 330,
-  "legacyType": "Subclass Grenade"
+  "legacyType": "Subclass Grenade",
+  "icons": [
+   "886a975537f1be81.grenade-ability.bin"
+  ]
  },
  {
   "id": "melee-ability",
   "label": "Melee Abilities",
   "group": "Subclasses",
   "order": 340,
-  "legacyType": "Subclass Melee"
+  "legacyType": "Subclass Melee",
+  "icons": [
+   "4fa78a4cdf17da2d.melee-ability.bin"
+  ]
  },
  {
   "id": "class-ability",
   "label": "Class Abilities",
   "group": "Subclasses",
   "order": 350,
-  "legacyType": "Subclass Class"
+  "legacyType": "Subclass Class",
+  "icons": [
+   "7c1796c0e98e2d90.class-ability.bin"
+  ]
  },
  {
   "id": "movement-ability",
   "label": "Movement Abilities",
   "group": "Subclasses",
   "order": 360,
-  "legacyType": "Subclass Movement"
+  "legacyType": "Subclass Movement",
+  "icons": [
+   "7284db5fc8e2595d.movement-ability.bin"
+  ]
  },
  {
   "id": "keyword",
   "label": "Keywords",
   "group": "Subclasses",
-  "order": 370
+  "order": 370,
+  "icons": [
+   "c42f569841b4bebe.keyword.bin"
+  ]
  },
  {
   "id": "ghost-mod",
   "label": "Ghost Mods",
   "group": "Ghost",
   "order": 400,
-  "legacyType": "Ghost Mod"
+  "legacyType": "Ghost Mod",
+  "icons": [
+   "ebe66865e58af045.ghost-mod.bin"
+  ]
  }
 ]
