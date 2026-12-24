@@ -34,6 +34,8 @@ export interface Item {
   itemName?: string
   owners?: number[]
   ownerNames?: Record<string, string>
+  /** Icon paths of the owning exotic items (`owners`, else `itemHash`), by item hash. */
+  ownerIcons?: Record<string, string>
   ownerClasses?: Record<string, number>
   perkColumn?: number | 'unknown'
   enhancedHash?: number

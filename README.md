@@ -39,6 +39,16 @@ Network failures or invalid supplemental data fail the run explicitly.
   (SHA-256 `b47bba01acdcb7c08e28726647864efefea8ffe73a7098d1c725c7118545b94c`).
   This version matches the existing coverage record, but does not prove which
   exact inventory bytes were used in the previous generation run.
+  `ownerIcons` maps the owning exotics' hashes (`owners`, else `itemHash`) to their icon paths.
+- `templates/v2/icons/<hash>.<category>.bin`: Bungie's own icon files, unchanged, joined into
+  one file per category. `icons` in `categories.json` names the files that hold every icon of a
+  category: its items', their owners', and its artifacts'. An icon that several categories use
+  is stored once. The hash is of the file's content, so an unchanged file keeps its name.
+  Format: a 4-byte little-endian length, a JSON list of `[icon path, bytes, modified]` of that
+  length, then the pictures in the same order (`src/v2/icons.ts`).
+  Each run asks Bungie for every icon with `If-Modified-Since`, because Bungie can replace a
+  picture without a new manifest. A new date alone changes no file. An icon that does not load,
+  or is not a readable picture, keeps its previous one or is left out, and the run's log names it.
 - `templates/v2/sandboxAliases.json`: sandbox hash -> selected inventory tooltip hash.
 - `templates/v2/aliases.json`: generic `{ "<hash>": { to, kind: "sandbox" | "frame" } }`
   aliases. Sandbox targets are resolved through frame groups. This supersedes

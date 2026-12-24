@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
+import { deflateSync } from 'node:zlib'
 import { categories } from '../generator/categories/index.js'
 import { fetchJson, fetchSupplemental, parseDefinitions, parsePairings, parseSeasons } from '../generator/v2/fetch.js'
 import { generateV2 } from '../generator/v2/generate.js'
@@ -11,6 +12,7 @@ import { derivePairings, isEnhanced, weaponCategory } from '../generator/v2/pair
 import { associateSandbox } from '../generator/v2/sandbox.js'
 import { aliasProposals } from '../generator/v2/proposals.js'
 import { groupFrames } from '../generator/v2/frames.js'
+import { generateIcons, joinIcons, splitIcons } from '../generator/v2/icons.js'
 import { generateNames, nameLanguages, namesFor } from '../generator/v2/names.js'
 import { armorMods } from '../generator/filters/armorMod.js'
 import { artifactMods, isCurrentArtifact } from '../generator/filters/artifactMod.js'
@@ -47,10 +49,11 @@ function assertNoStatData(value) {
 test('all generated v2 outputs exclude stat data and weapon formula files', () => {
   const directory = new URL('../templates/v2/', import.meta.url)
   // The refresh workflow adds the new worklist after the source-only merge.
-  assert.deepEqual(fs.readdirSync(directory).filter(name => !['aliasProposals.json', 'sandboxConflicts.json'].includes(name)).sort(), [
+  assert.deepEqual(fs.readdirSync(directory).filter(name => !['aliasProposals.json', 'icons', 'sandboxConflicts.json'].includes(name)).sort(), [
     'aliases.json', 'categories.json', 'coverage.json', 'items.json', 'names', 'sandboxAliases.json',
   ])
   for (const name of fs.readdirSync(directory)) {
+    if (name === 'icons') continue
     if (name === 'names') {
       for (const language of fs.readdirSync(new URL('names/', directory)))
         assertNoStatData(JSON.parse(fs.readFileSync(new URL(`names/${language}`, directory))))
@@ -297,9 +300,9 @@ test('end-to-end v2 writes preserve legacy hashes/categories and propose owner-s
     plug(2, "Hunter's Trace II", 'Intrinsic', 6), plug(3, "Hunter's Trace III", 'Intrinsic', 6),
     plug(4, 'Shared Exotic Perk', 'Trait', 6))
   inventory[10] = weapon(10, [1, 2, 3])
-  inventory[10].displayProperties = { name: 'Fixture Weapon', description: '' }
+  inventory[10].displayProperties = { name: 'Fixture Weapon', description: '', icon: '/fixture.jpg' }
   inventory[20] = weapon(20, [4])
-  inventory[20].displayProperties = { name: 'First Exotic', description: '' }
+  inventory[20].displayProperties = { name: 'First Exotic', description: '', icon: '/first.jpg' }
   inventory[30] = weapon(30, [4])
   inventory[30].displayProperties = { name: 'Second Exotic', description: '' }
   inventory[1].perks = [{ perkHash: 100 }, { perkHash: 101 }]
@@ -344,6 +347,10 @@ test('end-to-end v2 writes preserve legacy hashes/categories and propose owner-s
     assert.equal(items[1].owners, undefined)
     assert.deepEqual(items[4].owners, [20, 30, 40])
     assert.deepEqual(items[4].ownerNames, { 20: 'First Exotic', 30: 'Second Exotic' })
+    // By owner hash; an owner without an icon or a definition is left out.
+    assert.deepEqual(items[4].ownerIcons, { 20: '/first.jpg' })
+    assert.deepEqual(items[1].ownerIcons, { 10: '/fixture.jpg' })
+    assert.equal(items[200].ownerIcons, undefined)
     for (const hash of [2, 3]) {
       assert.equal(items[hash].itemHash, 10)
       assert.equal(items[hash].itemName, 'Fixture Weapon')
@@ -1038,4 +1045,139 @@ test('names generation never fails the run: bad metadata or a failing language k
     console.warn = warn
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+/** Runs `use` on a folder of two categories whose icons an imitation of Bungie serves. */
+async function withIcons(use) {
+  const chunk = (type, data = Buffer.alloc(0)) => {
+    const length = Buffer.alloc(4)
+    length.writeUInt32BE(data.length)
+    return Buffer.concat([length, Buffer.from(type), data, Buffer.alloc(4)])
+  }
+  const png = (seed) => Buffer.concat([Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'),
+    chunk('IHDR', Buffer.alloc(13)), chunk('IDAT', deflateSync(Buffer.from(seed))), chunk('IEND')])
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'icons-'))
+  const json = (name) => path.join(directory, `${name}.json`)
+  const items = {
+    1: { hash: 1, categoryId: 'trait', icon: '/a.png' },
+    2: { hash: 2, categoryId: 'trait', icon: '/b.png', ownerIcons: { 9: '/gun.jpg' } },
+    3: { hash: 3, categoryId: 'enhanced', icon: '/a.png' },
+    4: { hash: 4, categoryId: 'mod', icon: '/m.png' },
+    5: { hash: 5, categoryId: 'mod' },
+  }
+  const day = (n) => `Tue, 0${n} Dec 2026 00:00:00 GMT`
+  const bungie = {
+    '/a.png': { bytes: png('a'), date: day(1) }, '/b.png': { bytes: png('b'), date: day(1) },
+    '/gun.jpg': { bytes: Buffer.from([0xff, 0xd8, 0xff, 1, 2, 0xff, 0xd9]), date: day(1) },
+    '/m.png': { bytes: png('m'), date: day(1) }, '/relic.png': { bytes: png('relic'), date: day(1) },
+  }
+  const original = { fetch: globalThis.fetch, log: console.log, warn: console.warn }
+  const state = { requests: [], log: [], bungie, items, png, day }
+  globalThis.fetch = async (url, { headers }) => {
+    const { pathname } = new URL(url)
+    const since = headers['If-Modified-Since']
+    state.requests.push([pathname, since])
+    const { status = 200, bytes, date } = bungie[pathname] ?? { status: 404 }
+    if (status !== 200) return new Response(null, { status })
+    if (since && Date.parse(date) <= Date.parse(since)) return new Response(null, { status: 304 })
+    return new Response(bytes, { headers: date ? { 'Last-Modified': date } : {} })
+  }
+  console.log = console.warn = (line) => state.log.push(line)
+  /** One run; the files by category, and the pictures the site finds for each category. */
+  state.run = async () => {
+    fs.writeFileSync(json('items'), JSON.stringify(items))
+    // As generateV2 writes them: without the files of the last run.
+    fs.writeFileSync(json('categories'), JSON.stringify([
+      { id: 'trait', order: 1 }, { id: 'enhanced', order: 2 },
+      { id: 'mod', order: 3, artifacts: [{ hash: 7, name: 'Relic', icon: '/relic.png', perks: [4] }] }, { id: 'empty', order: 4 },
+    ]))
+    state.requests.length = state.log.length = 0
+    await generateIcons(directory, 0)
+    const read = (name) => fs.readFileSync(path.join(directory, 'icons', name))
+    const categories = JSON.parse(fs.readFileSync(json('categories')))
+    return {
+      files: Object.fromEntries(fs.readdirSync(path.join(directory, 'icons')).map(name => [name.split('.')[1], name])),
+      listed: Object.fromEntries(categories.map(({ id, icons }) => [id, icons])),
+      pictures: Object.fromEntries(categories.map(({ id, icons }) =>
+        [id, Object.fromEntries(icons.flatMap(name => splitIcons(read(name)).map(([icon, { bytes }]) => [icon, bytes])))])),
+    }
+  }
+  try {
+    await use(state)
+  } finally {
+    globalThis.fetch = original.fetch
+    console.log = original.log
+    console.warn = original.warn
+    fs.rmSync(directory, { recursive: true, force: true })
+  }
+}
+
+test('icon files hold every picture of a category unchanged, and a run without news changes nothing', () => withIcons(async (state) => {
+  const first = await state.run()
+  assert.deepEqual(Object.keys(first.files).sort(), ['mod', 'trait'])
+  assert.deepEqual(first.listed, { trait: [first.files.trait], enhanced: [first.files.trait], mod: [first.files.mod], empty: [] })
+  assert.deepEqual(Object.keys(first.pictures.trait), ['/a.png', '/b.png', '/gun.jpg'])
+  assert.deepEqual(Object.keys(first.pictures.mod), ['/m.png', '/relic.png'])
+  for (const [icon, bytes] of Object.entries({ ...first.pictures.trait, ...first.pictures.mod }))
+    assert.deepEqual(bytes, state.bungie[icon].bytes)
+  assert.equal(state.requests.length, 5)
+
+  // Asked with the date of the last change; Bungie answers 304.
+  assert.deepEqual(await state.run(), first)
+  assert.deepEqual(state.requests.map(([, since]) => since), Array(5).fill(state.day(1)))
+  // The same picture with a new date, or without one, is no change.
+  state.bungie['/a.png'].date = state.day(3)
+  assert.deepEqual(await state.run(), first)
+  assert.match(state.log[0], /5 asked, 0 new, 0 changed, 0 failed/)
+}))
+
+test('a changed, new, or dropped icon changes only the files of its category', () => withIcons(async (state) => {
+  const first = await state.run()
+  state.bungie['/m.png'] = { bytes: state.png('new art'), date: state.day(2) }
+  const second = await state.run()
+  assert.equal(second.files.trait, first.files.trait)
+  assert.notEqual(second.files.mod, first.files.mod)
+  assert.deepEqual(second.pictures.mod['/m.png'], state.png('new art'))
+  assert.match(state.log[0], /5 asked, 0 new, 1 changed, 0 failed/)
+  delete state.items[2]
+  const third = await state.run()
+  assert.deepEqual(Object.keys(third.pictures.trait), ['/a.png'])
+  assert.equal(third.files.mod, second.files.mod)
+}))
+
+test('an icon that does not load keeps its picture or is left out, and never fails the run', () => withIcons(async (state) => {
+  const good = { ...state.bungie['/a.png'] }
+  delete state.bungie['/b.png']
+  state.bungie['/m.png'] = { status: 503 }
+  const first = await state.run()
+  assert.deepEqual(Object.keys(first.pictures.trait), ['/a.png', '/gun.jpg'])
+  // A missing one is asked for once, a server error three times.
+  assert.deepEqual(['/b.png', '/m.png'].map(icon => state.requests.filter(([asked]) => asked === icon).length), [1, 3])
+  assert.match(state.log[1], /\/b\.png \(404\)/)
+  assert.match(state.log[1], /\/m\.png \(503\)/)
+
+  const broken = [Buffer.alloc(0), Buffer.from('<html>Maintenance</html>'), good.bytes.subarray(0, -14),
+    Buffer.concat([good.bytes.subarray(0, 45), Buffer.from('damaged'), good.bytes.subarray(52)]), state.bungie['/gun.jpg'].bytes.subarray(0, 5)]
+  for (const bytes of broken) {
+    state.bungie['/a.png'] = { bytes, date: state.day(5) }
+    assert.deepEqual(await state.run(), first)
+    assert.match(state.log[1], /\/a\.png \(not a readable picture, old picture kept\)/)
+  }
+}))
+
+test('when Bungie is down, a run stops asking soon and keeps every picture', () => withIcons(async (state) => {
+  for (let n = 10; n < 110; n++) {
+    state.items[n] = { hash: n, categoryId: 'mod', icon: `/${n}.png` }
+    state.bungie[`/${n}.png`] = { bytes: state.png(String(n)), date: state.day(1) }
+  }
+  const first = await state.run()
+  for (const icon of Object.keys(state.bungie)) state.bungie[icon] = { status: 503 }
+  assert.deepEqual(await state.run(), first)
+  assert.ok(state.requests.length < 100, `${state.requests.length} requests`)
+  assert.match(state.log[1], /stopped asking/)
+}))
+
+test('a joined icon file reads back as it was', () => {
+  const icons = [['/a.png', { bytes: Buffer.from('one'), modified: 5 }], ['/\u00fc.jpg', { bytes: Buffer.alloc(0), modified: 0 }]]
+  assert.deepEqual(splitIcons(joinIcons(icons)), icons)
 })

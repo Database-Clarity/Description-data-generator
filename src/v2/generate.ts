@@ -46,6 +46,11 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
       if (definition?.plug?.plugCategoryIdentifier === 'core.gear_systems.event_gear.item_sets.selectors') {
         item.hiddenFromEditor = true
       }
+      const ownerIcons = (item.owners ?? (item.itemHash === undefined ? [] : [item.itemHash])).flatMap(owner => {
+        const icon = manifest.inventoryItem[owner]?.displayProperties.icon
+        return icon ? [[owner, icon]] : []
+      })
+      if (ownerIcons.length) item.ownerIcons = Object.fromEntries(ownerIcons)
       items[item.hash] = item
     }
     const legacyEntries = Object.values(legacy).filter(item => entries.some(entry => entry.hash === item.hash))

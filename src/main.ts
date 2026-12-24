@@ -9,6 +9,7 @@ import { InventoryItemEnums } from './utils/enums.js'
 import { createWeaponFormulaData } from './weaponFormulaData.js'
 import { fetchSupplemental } from './v2/fetch.js'
 import { generateV2 } from './v2/generate.js'
+import { generateIcons } from './v2/icons.js'
 import { generateNames } from './v2/names.js'
 
 export type PerkData = {
@@ -78,6 +79,8 @@ export type PerkDataList = {
     season: supplemental.season,
     extraTypes: {},
   }, supplemental.dim, supplemental.version)
+
+  await generateIcons()
 
   // Official names per language for the editor's translate mode, from the items just written.
   await generateNames(JSON.parse(fs.readFileSync('./templates/v2/items.json', 'utf8')))
