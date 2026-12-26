@@ -1929,26 +1929,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Destroying a Tangle spawns Threadlings.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -1963,26 +1955,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Gain an additional melee charge.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -1997,26 +1981,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your Rift provides damage reduction to allies standing in it.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2031,26 +2007,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Grenades recharge from empowered weapon damage, with empowered weapon final blows granting more energy.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2065,26 +2033,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Temporarily gain greatly increased melee and grenade regeneration after your Super ends.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2099,26 +2059,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Rifts periodically release Arc shockwaves.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2133,26 +2085,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Damaging a target with a melee inflicts potent corruption. Defeating targets afflicted by corruption spreads the condition.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2168,26 +2112,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your grenades recharge quicker on hits. The seeker spawned from Coldsnap grenades travels farther.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2202,26 +2138,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Final blows with weapons that have a damage type matching your Super's element grant you Super energy.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -2236,26 +2164,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Casting an Empowering Rift will grant you Devour. Defeating a target while Devour is active grants class ability energy.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   2273643087
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "2273643087": "Solipsism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "2273643087": 2
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -15885,7 +15805,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -15919,7 +15839,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -15953,7 +15873,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -15987,7 +15907,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -16021,7 +15941,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -16055,7 +15975,7 @@
    "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
    "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
@@ -37947,26 +37867,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Gain an additional grenade charge.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -37981,26 +37893,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Creates a healing pulse when your class ability is activated. Healing allies provides class ability energy.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38016,26 +37920,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Damaging a target with a powered melee causes all nearby targets to suffer lightning strikes and become jolted.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38050,26 +37946,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Move faster while guarding with the Unbreakable shield. Damage blocked with Unbreakable is converted to grenade energy.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38084,26 +37972,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your class ability unleashes waves of Solar energy that damage and scorch nearby targets. Combatants damaged and Guardians defeated by these waves are enveloped in a Sunspot.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38118,26 +37998,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Final blows with weapons that have a damage type matching your Super's element create a burst of healing around you that grants allies restoration.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38152,26 +38024,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your Barricade becomes a wall of Stasis crystals that slows nearby targets when created. Activating Thruster creates Stasis crystals.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38186,26 +38050,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Powered melee or finisher final blows unleash a damaging explosion.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38220,26 +38076,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Improves Drengr's Lash. Drengr's Lash projectiles track targets more aggressively and travel farther.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -38254,26 +38102,18 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Gain bonus damage for weapons matching your Super's element when your Super ends.",
   "owners": [
-   266021826,
-   2273643087,
-   2809120022
+   266021826
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
-   "2809120022": "Relativism"
+   "266021826": "Stoicism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
-   "2809120022": 1
+   "266021826": 0
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
-   "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
+   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg"
   },
   "sandboxPerkHashes": [
    1003602927,
@@ -40180,25 +40020,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Gain an additional class ability charge.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40214,25 +40046,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Activating your class ability grants Cure. Rapidly defeating combatants grants Burning Souls that increase the potency of healing when using Dodge and spread the healing to nearby allies.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40249,25 +40073,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Dealing damage with a powered melee or being hit by a melee attack will allow you to follow up with an extremely powerful Arc melee counterpunch.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40283,25 +40099,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your Void weapons gain volatile rounds after you emerge from being invisible.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40317,25 +40125,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Gain Woven Mail when you use your grenade.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 2,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40351,25 +40151,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Allies inside the Duskfield grenade field gain Frost Armor and targets inside the field deal reduced damage.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40385,25 +40177,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Powered melee final blows trigger an ignition.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40419,25 +40203,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Damaging a powerful combatant or Guardian with an ability grants you a temporary damage bonus for weapons matching that ability's element.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40453,25 +40229,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Hits and final blows with your Super will return Super energy after it ends.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
@@ -40487,25 +40255,17 @@
   "definitionType": "DestinyInventoryItemDefinition",
   "inGameDescription": "Your weapons ready quicker and are more stable. Using your class ability temporarily increases this benefit and reloads your equipped weapon from reserves.",
   "owners": [
-   266021826,
-   2273643087,
    2809120022
   ],
   "ownerNames": {
-   "266021826": "Stoicism",
-   "2273643087": "Solipsism",
    "2809120022": "Relativism"
   },
   "ownerClasses": {
-   "266021826": 0,
-   "2273643087": 2,
    "2809120022": 1
   },
-  "perkColumn": "unknown",
+  "perkColumn": 1,
   "plugCategoryHash": 1744546145,
   "ownerIcons": {
-   "266021826": "/common/destiny2_content/icons/9db95c112130c018f823f394668cfb5a.jpg",
-   "2273643087": "/common/destiny2_content/icons/7b57cd041db1987c3f566b96535daf9f.jpg",
    "2809120022": "/common/destiny2_content/icons/58ae63b773059e5bd7a4d43298f73a50.jpg"
   },
   "sandboxPerkHashes": [
