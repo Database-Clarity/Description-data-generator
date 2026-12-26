@@ -39,6 +39,12 @@ Network failures or invalid supplemental data fail the run explicitly.
   (SHA-256 `b47bba01acdcb7c08e28726647864efefea8ffe73a7098d1c725c7118545b94c`).
   This version matches the existing coverage record, but does not prove which
   exact inventory bytes were used in the previous generation run.
+  Exotic class item perks (`exotic-class-item`) list only the class items they can drop on, and
+  `perkColumn` is the perk's column there (1 or 2). Both come from Bungie's vendor "Attunement",
+  joined by the perk's English name (`src/v2/classItems.ts`). A perk that the vendor does not
+  answer for keeps its entry of the previous run; a new one gets all three class items and
+  `perkColumn` "unknown". `classItemPerks` in `coverage.json` lists those perks with the reason,
+  and the run prints one warning.
   `ownerIcons` maps the owning exotics' hashes (`owners`, else `itemHash`) to their icon paths.
 - `templates/v2/icons/<hash>.<category>.bin`: Bungie's own icon files, unchanged, joined into
   one file per category. `icons` in `categories.json` names the files that hold every icon of a
@@ -54,7 +60,8 @@ Network failures or invalid supplemental data fail the run explicitly.
   aliases. Sandbox targets are resolved through frame groups. This supersedes
   `sandboxAliases.json`, which remains unchanged for older consumers.
 - `templates/v2/coverage.json`: per-category legacy/v2 counts, manifest version,
-  pairing coverage/disagreements, unresolved candidates, and shared sandbox aliases.
+  pairing coverage/disagreements, unresolved candidates, shared sandbox aliases, and exotic
+  class item perks without a known class.
 - `templates/v2/aliasProposals.json`: manifest-only review proposals, never approvals.
   Kind S groups share name, category, enhanced status and plug category (subclass
   groups ignore plug category). Numbered exotic frames instead require the same

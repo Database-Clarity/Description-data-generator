@@ -17,6 +17,7 @@ import { generateNames, nameLanguages, namesFor } from '../generator/v2/names.js
 import { armorMods } from '../generator/filters/armorMod.js'
 import { artifactMods, isCurrentArtifact } from '../generator/filters/artifactMod.js'
 import { currentArtifacts } from '../generator/v2/artifacts.js'
+import { assignClassItems } from '../generator/v2/classItems.js'
 
 function plug(hash, name, type = 'Trait', tierType = 2) {
   return {
@@ -945,6 +946,116 @@ test('exotic class item perks derive signatures from initial sockets, with struc
   assert.equal(columns.find(item => item.hash === 2).perkColumn, 2)
   delete split[1]
   assert.throws(() => category.select({ inventoryItem: split }), /Missing class item initial perk/)
+})
+
+// Three class items (101 Titan, 102 Hunter, 103 Warlock), one perk per case, and the vendor's own offers.
+function classItemFixture() {
+  const perk = (hash, name) => [hash, {
+    hash, name, categoryId: 'armor-trait-exotic-class-item', owners: [101, 102, 103],
+    ownerNames: { 101: 'Stoicism', 102: 'Relativism', 103: 'Solipsism' }, ownerClasses: { 101: 0, 102: 1, 103: 2 },
+    ownerIcons: { 101: '/t.jpg', 102: '/h.jpg', 103: '/w.jpg' }, perkColumn: 'unknown',
+  }]
+  const items = Object.fromEntries([perk(1, 'Titan Perk'), perk(2, 'Hunter Perk'), perk(3, 'Shared Perk')])
+  const identifiers = ['attunement', ...['hunter', 'titan', 'warlock'].flatMap(name =>
+    [1, 2].map(column => `attunement_exotic_class_item_${name}_column${column}_name`))]
+  const inventory = {}
+  const vendor = { displayCategories: identifiers.map(identifier => ({ identifier })), itemList: [] }
+  const offer = (name, ...places) => places.forEach(place => {
+    const itemHash = 900 + vendor.itemList.length
+    inventory[itemHash] = { hash: itemHash, displayProperties: { name } }
+    vendor.itemList.push({ itemHash, displayCategoryIndex: identifiers.indexOf(`attunement_exotic_class_item_${place}_name`) })
+  })
+  offer('Titan Perk', 'titan_column2')
+  offer('Hunter Perk', 'hunter_column1')
+  offer('Shared Perk', 'hunter_column2', 'titan_column2', 'warlock_column2')
+  offer('Other Perk', 'titan_column1', 'warlock_column1')
+  return { items, inventory, vendor, offer }
+}
+
+function assignQuietly(...input) {
+  const original = console.log
+  const lines = []
+  console.log = line => lines.push(line)
+  try {
+    return { ...assignClassItems(...input).report, lines }
+  } finally {
+    console.log = original
+  }
+}
+
+test('exotic class item perks get the class items and column of the Attunement vendor', () => {
+  const { items, inventory, vendor } = classItemFixture()
+  const { unresolved, lines } = assignQuietly(items, inventory, vendor)
+  assert.deepEqual([unresolved, lines], [[], []])
+  const { owners, ownerNames, ownerClasses, ownerIcons, perkColumn } = items[1]
+  assert.deepEqual({ owners, ownerNames, ownerClasses, ownerIcons, perkColumn }, {
+    owners: [101], ownerNames: { 101: 'Stoicism' }, ownerClasses: { 101: 0 }, ownerIcons: { 101: '/t.jpg' }, perkColumn: 2,
+  })
+  assert.deepEqual([items[2].owners, items[2].perkColumn], [[102], 1])
+  assert.deepEqual([items[3].owners, items[3].perkColumn], [[101, 102, 103], 2])
+})
+
+test('without a complete Attunement vendor, perks keep their previous class items and nothing throws', () => {
+  const complete = classItemFixture().vendor
+  const withoutCategory = { ...complete, itemList: complete.itemList.filter(offer => offer.displayCategoryIndex !== 5) }
+  for (const vendor of [undefined, null, {}, { displayCategories: [null], itemList: [null, {}] }, withoutCategory]) {
+    const { items, inventory } = classItemFixture()
+    const before = structuredClone(items[2])
+    const { unresolved, lines } = assignQuietly(items, inventory, vendor, { 1: { owners: [101], perkColumn: 2 } })
+    assert.deepEqual([items[1].owners, items[1].ownerNames, items[1].perkColumn], [[101], { 101: 'Stoicism' }, 2])
+    assert.deepEqual(items[2], before)
+    assert.deepEqual(unresolved.map(perk => [perk.hash, perk.reason]), [1, 2, 3].map(hash => [hash, 'vendor missing or incomplete']))
+    assert.equal(lines.length, 1)
+    assert.match(lines[0], /^::warning::3 exotic class item perks/)
+  }
+})
+
+test('a perk that the Attunement vendor lacks or contradicts keeps its previous class items', () => {
+  const { items, inventory, vendor, offer } = classItemFixture()
+  items[4] = { ...structuredClone(items[1]), hash: 4, name: 'New Perk' }
+  for (const hash of [5, 6]) items[hash] = { ...structuredClone(items[1]), hash, name: 'Twin Perk' }
+  offer('Twin Perk', 'titan_column1')
+  offer('Hunter Perk', 'hunter_column2')
+  const { unresolved, lines } = assignQuietly(items, inventory, vendor, { 2: { owners: [102], perkColumn: 1 } })
+  assert.deepEqual([items[2].owners, items[2].perkColumn], [[102], 1])
+  for (const hash of [4, 5, 6]) assert.deepEqual([items[hash].owners, items[hash].perkColumn], [[101, 102, 103], 'unknown'])
+  assert.deepEqual(items[1].owners, [101])
+  assert.deepEqual(unresolved, [
+    { hash: 2, name: 'Hunter Perk', reason: 'listed in both columns' },
+    { hash: 4, name: 'New Perk', reason: 'name not at the vendor' },
+    { hash: 5, name: 'Twin Perk', reason: 'several perks with this name' },
+    { hash: 6, name: 'Twin Perk', reason: 'several perks with this name' },
+  ])
+  assert.equal(lines.length, 1)
+})
+
+test('a vendor table that does not load leaves the rest of the manifest data intact', async () => {
+  const original = [globalThis.fetch, console.warn]
+  const paths = Object.fromEntries(['SandboxPerk', 'Trait', 'EquipableItemSet', 'Season', 'Vendor']
+    .map(name => [`Destiny${name}Definition`, `/common/${name}`]))
+  let vendor
+  const load = async () => {
+    globalThis.fetch = async url => {
+      if (url.endsWith('/Manifest/')) {
+        return Response.json({ Response: { version: 'fixture', jsonWorldComponentContentPaths: { en: paths } } })
+      }
+      return url.endsWith('/Vendor') ? vendor() : Response.json({})
+    }
+    return fetchSupplemental()
+  }
+  try {
+    console.warn = () => {}
+    vendor = () => Response.json({ 1: { other: true }, 2734167: { itemList: [] } })
+    assert.deepEqual((await load()).attunementVendor, { itemList: [] })
+    for (vendor of [() => new Response('', { status: 404 }), () => new Response('{'), () => { throw new TypeError('fetch failed') }]) {
+      const loaded = await load()
+      assert.deepEqual([loaded.version, loaded.attunementVendor], ['fixture', undefined])
+    }
+    delete paths.DestinyVendorDefinition
+    assert.equal((await load()).attunementVendor, undefined)
+  } finally {
+    [globalThis.fetch, console.warn] = original
+  }
 })
 
 test('names files carry only the names of what items.json lists, per definition table', () => {

@@ -69,6 +69,7 @@ export type PerkDataList = {
   fs.writeFileSync('./templates/weaponFormula.json', JSON.stringify(weaponFormula, undefined, 1))
 
   const supplemental = await fetchSupplemental()
+  const itemsFile = './templates/v2/items.json'
   generateV2({
     inventoryItem: fullInventory,
     plugSet,
@@ -77,13 +78,15 @@ export type PerkDataList = {
     trait: supplemental.trait,
     equipableItemSet: supplemental.equipableItemSet,
     season: supplemental.season,
+    attunementVendor: supplemental.attunementVendor,
+    previousItems: fs.existsSync(itemsFile) ? JSON.parse(fs.readFileSync(itemsFile, 'utf8')) : {},
     extraTypes: {},
   }, supplemental.dim, supplemental.version)
 
   await generateIcons()
 
   // Official names per language for the editor's translate mode, from the items just written.
-  await generateNames(JSON.parse(fs.readFileSync('./templates/v2/items.json', 'utf8')))
+  await generateNames(JSON.parse(fs.readFileSync(itemsFile, 'utf8')))
 
   console.log('Completed')
 })().catch(error => {

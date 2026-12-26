@@ -8,6 +8,7 @@ import { pairingUrl } from './fetch.js'
 import { groupFrames, Alias } from './frames.js'
 import { prepareCategoryOutput } from './categoryKeys.js'
 import { currentArtifacts } from './artifacts.js'
+import { assignClassItems } from './classItems.js'
 
 export function generateV2(manifest: Manifest, dim: Record<string, number>, version: string) {
   let pairing = derivePairings(manifest.inventoryItem, manifest.plugSet, dim)
@@ -62,6 +63,7 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
   for (const legacy of Object.values(manifest.legacy)) {
     if (!items[legacy.hash]) throw new Error(`Unregistered legacy type ${legacy.type}: ${legacy.hash}`)
   }
+  const classItems = assignClassItems(items, manifest.inventoryItem, manifest.attunementVendor, manifest.previousItems)
   const proposalAliases = (() => {
     const previewItems = structuredClone(items)
     const frames = groupFrames(previewItems)
@@ -136,6 +138,7 @@ export function generateV2(manifest: Manifest, dim: Record<string, number>, vers
     pairing: { ...pairing.report, inputPairs: pairing.report.paired, paired: realEnhancedPairs, nonEnhancedDimPairs },
     sandbox: sandbox.report,
     frames: frames.report,
+    classItemPerks: classItems.report,
   })
   console.log('v2 category coverage (legacy -> v2):', outputCoverage)
   console.log(`v2: ${Object.keys(items).length} items, ${realEnhancedPairs} enhanced pairs, ${sandbox.report.aliases} sandbox aliases`)

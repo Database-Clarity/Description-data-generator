@@ -22,7 +22,10 @@ export interface Manifest {
   equipableItemSet?: Record<string, DisplayDefinition & { setPerks: { requiredSetCount: number; sandboxPerkHash: number }[] }>
   season?: Record<string, SeasonDefinition>
   extraTypes: Record<string, string>
-
+  /** The vendor that knows the classes of the exotic class item perks (classItems.ts). */
+  attunementVendor?: unknown
+  /** The items.json of the run before this one. */
+  previousItems?: Record<string, Item>
 }
 
 export interface Item {

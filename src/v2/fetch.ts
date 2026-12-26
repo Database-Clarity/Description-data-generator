@@ -2,6 +2,9 @@ import { DisplayDefinition, Manifest, SeasonDefinition } from './types.js'
 
 export const pairingUrl = 'https://raw.githubusercontent.com/DestinyItemManager/d2-additional-info/master/output/trait-to-enhanced-trait.json'
 
+/** "Attunement": the vendor where players pick the perks of the exotic class items (classItems.ts). */
+export const attunementVendorHash = 2734167
+
 export async function fetchJson(url: string): Promise<unknown> {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const response = await fetch(url)
@@ -91,12 +94,23 @@ export async function fetchSupplemental() {
     return `https://www.bungie.net${path}`
   }
   const table = async (name: string) => parseDefinitions(await fetchJson(tableUrl(englishPaths, name)))
-  const [sandboxPerk, trait, dim, equipableItemSet, season] = await Promise.all([
+  // The vendor table is 39 MB, so only the one vendor is kept. Without it the run goes on (classItems.ts).
+  const vendor = async () => {
+    try {
+      const vendors = await fetchJson(tableUrl(englishPaths, 'DestinyVendorDefinition'))
+      return isRecord(vendors) ? vendors[attunementVendorHash] : undefined
+    } catch (error) {
+      console.warn('The vendor table did not load:', error)
+      return undefined
+    }
+  }
+  const [sandboxPerk, trait, dim, equipableItemSet, season, attunementVendor] = await Promise.all([
     table('DestinySandboxPerkDefinition'),
     table('DestinyTraitDefinition'),
     fetchJson(pairingUrl).then(parsePairings),
     fetchJson(tableUrl(englishPaths, 'DestinyEquipableItemSetDefinition')).then(parseItemSets),
     fetchJson(tableUrl(englishPaths, 'DestinySeasonDefinition')).then(parseSeasons),
+    vendor(),
   ])
-  return { sandboxPerk, trait, dim, equipableItemSet, season, version: metadata.Response.version }
+  return { sandboxPerk, trait, dim, equipableItemSet, season, attunementVendor, version: metadata.Response.version }
 }
