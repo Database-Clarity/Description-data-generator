@@ -33,7 +33,7 @@ export const subclass = (
     const subclassSockets = subclass.sockets
     if (subclassSockets === undefined) return
 
-    // A Prismatic subclass has two: its abilities, and Transcendence, which holds its Prismatic grenade.
+    // A Prismatic subclass has two: its abilities, and Transcendence, which also holds its Prismatic grenade.
     const abilitiesCategories = subclassSockets.socketCategories.filter(
       (socketCategory) => 
         socketCategory.socketCategoryHash === SocketCategoryEnums.abilities ||
@@ -76,7 +76,8 @@ export const subclass = (
           addData(subclass, perk, 'Subclass Movement')
           return
         }
-        if (perk.itemTypeDisplayName === 'Class Ability') {
+        // "Utility Ability" is Transcendence.
+        if (perk.itemTypeDisplayName === 'Class Ability' || perk.itemTypeDisplayName === 'Utility Ability') {
           addData(subclass, perk, 'Subclass Class')
         }
       })

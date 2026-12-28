@@ -1159,7 +1159,7 @@ test('inventory-sourced consumable armor mods need a compatible real socket, nev
   assert.deepEqual(armorMods(inventory, {}, [armor], types), {})
 })
 
-test('a Prismatic subclass gives its abilities and the grenade of its Transcendence category', () => {
+test('a Prismatic subclass gives its abilities, Transcendence, and the Prismatic grenade', () => {
   const inventory = byHash(plug(1, 'Dodge', 'Class Ability'), plug(2, 'Transcendence', 'Utility Ability'),
     plug(3, 'Prismatic Spike', 'Prismatic Grenade'), plug(4, 'Other Grenade', 'Prismatic Grenade'))
   const prismatic = { hash: 100, itemTypeDisplayName: 'Hunter Subclass', sockets: {
@@ -1171,7 +1171,7 @@ test('a Prismatic subclass gives its abilities and the grenade of its Transcende
     socketEntries: [socket(1), socket(2), socket(3), socket(4)],
   } }
   const data = subclass(inventory, {}, [prismatic])
-  assert.deepEqual(Object.values(data).map(({ hash, type }) => [hash, type]), [[1, 'Subclass Class'], [3, 'Subclass Grenade']])
+  assert.deepEqual(Object.values(data).map(({ hash, type }) => [hash, type]), [[1, 'Subclass Class'], [2, 'Subclass Class'], [3, 'Subclass Grenade']])
   assert.deepEqual([...data[3].appearsOn], ['Hunter Subclass'])
 })
 
