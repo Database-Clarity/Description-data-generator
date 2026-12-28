@@ -15,6 +15,7 @@ import { groupFrames } from '../generator/v2/frames.js'
 import { generateIcons, joinIcons, splitIcons } from '../generator/v2/icons.js'
 import { generateNames, nameLanguages, namesFor } from '../generator/v2/names.js'
 import { armorMods } from '../generator/filters/armorMod.js'
+import { subclass } from '../generator/filters/subclass.js'
 import { artifactMods, isCurrentArtifact } from '../generator/filters/artifactMod.js'
 import { currentArtifacts } from '../generator/v2/artifacts.js'
 import { assignClassItems } from '../generator/v2/classItems.js'
@@ -1128,6 +1129,22 @@ test('inventory-sourced consumable armor mods need a compatible real socket, nev
   armor.sockets.socketEntries[0].plugSources = 1
   armor.sockets.socketCategories[0].socketCategoryHash = 999
   assert.deepEqual(armorMods(inventory, {}, [armor], types), {})
+})
+
+test('a Prismatic subclass gives its abilities and the grenade of its Transcendence category', () => {
+  const inventory = byHash(plug(1, 'Dodge', 'Class Ability'), plug(2, 'Transcendence', 'Utility Ability'),
+    plug(3, 'Prismatic Spike', 'Prismatic Grenade'), plug(4, 'Other Grenade', 'Prismatic Grenade'))
+  const prismatic = { hash: 100, itemTypeDisplayName: 'Hunter Subclass', sockets: {
+    socketCategories: [
+      { socketCategoryHash: 309722977, socketIndexes: [0] },
+      { socketCategoryHash: 1905270138, socketIndexes: [1, 2] },
+      { socketCategoryHash: 999, socketIndexes: [3] },
+    ],
+    socketEntries: [socket(1), socket(2), socket(3), socket(4)],
+  } }
+  const data = subclass(inventory, {}, [prismatic])
+  assert.deepEqual(Object.values(data).map(({ hash, type }) => [hash, type]), [[1, 'Subclass Class'], [3, 'Subclass Grenade']])
+  assert.deepEqual([...data[3].appearsOn], ['Hunter Subclass'])
 })
 
 test('names generation never fails the run: bad metadata or a failing language keeps the previous files', async () => {

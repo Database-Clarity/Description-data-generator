@@ -33,10 +33,12 @@ export const subclass = (
     const subclassSockets = subclass.sockets
     if (subclassSockets === undefined) return
 
-    const abilitiesCategory = subclassSockets.socketCategories.find(
+    // A Prismatic subclass has two: its abilities, and Transcendence, which holds its Prismatic grenade.
+    const abilitiesCategories = subclassSockets.socketCategories.filter(
       (socketCategory) => 
         socketCategory.socketCategoryHash === SocketCategoryEnums.abilities ||
-        socketCategory.socketCategoryHash === SocketCategoryEnums.abilitiesIkora
+        socketCategory.socketCategoryHash === SocketCategoryEnums.abilitiesIkora ||
+        socketCategory.socketCategoryHash === SocketCategoryEnums.transcendence
     )
     const superCategory = subclassSockets.socketCategories.find(
       (socketCategory) => socketCategory.socketCategoryHash === SocketCategoryEnums.super
@@ -55,7 +57,7 @@ export const subclass = (
         socketCategory.socketCategoryHash === SocketCategoryEnums.fragmentsTraveler
     )
 
-    abilitiesCategory?.socketIndexes.forEach((socketIndex) => {
+    abilitiesCategories.flatMap((category) => category.socketIndexes).forEach((socketIndex) => {
       const perkArr = getAllFromSocket(inventoryItems, plugSets, subclassSockets.socketEntries[socketIndex])
 
       perkArr.forEach((hash) => {

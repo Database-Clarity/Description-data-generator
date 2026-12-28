@@ -10,6 +10,8 @@ export enum SocketCategoryEnums {
 
   abilities = 309722977,
   abilitiesIkora = 3218807805,
+  /** Transcendence of the Prismatic subclasses, with their Prismatic grenade */
+  transcendence = 1905270138,
   super = 457473665,
   
   aspectsIkora = 2140934067,
