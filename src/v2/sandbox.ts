@@ -39,11 +39,19 @@ export function associateSandbox(items: Record<string, Item>, inventory: Invento
       items[candidate].sandboxPerkHashes?.some(other => other !== hash &&
         owners.get(other)?.every(owner => baseHash(owner) !== undefined)))) return base
   }
+  // A Prismatic subclass has its own copy of some abilities, with the name of the normal version.
+  const prismatic = (hash: number) => inventory[hash].plug?.plugCategoryIdentifier?.includes('.prism.')
+  const normalVersion = (candidates: number[]) => {
+    const normal = candidates.filter(candidate => !prismatic(candidate))
+    if (normal.length === 1 && candidates.every(candidate =>
+      items[candidate].name === items[normal[0]].name &&
+      items[candidate].categoryId === items[normal[0]].categoryId)) return normal[0]
+  }
   for (const [hash, candidates] of owners) {
     candidates.sort((a, b) => rank(a) - rank(b) || a - b)
     // Frame/name grouping, rather than raw item count, defines tooltip identity.
     const identities = new Set(candidates.map(canonical))
-    const owner = identities.size === 1 ? candidates[0] : sharedBase(hash, candidates)
+    const owner = identities.size === 1 ? candidates[0] : sharedBase(hash, candidates) ?? normalVersion(candidates)
     if (owner === undefined) {
       conflicts[hash] = [...candidates].sort((a, b) => a - b)
       ambiguous.push({ sandboxPerkHash: hash, itemHashes: conflicts[hash] })

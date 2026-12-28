@@ -271,6 +271,34 @@ test('a shared sandbox effect points to the paired base when each enhanced owner
   assert.deepEqual(sandbox().conflicts[100], [1, 2, 3, 4])
 })
 
+test('a sandbox effect shared only with Prismatic copies points to the normal version', () => {
+  // 1 and 5 are Prismatic copies of 2; 3 is a Prismatic ability of another name; 4 is a second normal one.
+  const names = { 1: 'Knockout', 2: 'Knockout', 3: 'Grapple', 4: 'Knockout', 5: 'Knockout' }
+  const inventory = byHash(...Object.entries(names).map(([hash, name]) => plug(Number(hash), name)))
+  for (const [hash, item] of Object.entries(inventory)) {
+    item.plug.plugCategoryIdentifier = ['2', '4'].includes(hash) ? 'titan.arc.aspects' : 'titan.prism.aspects'
+  }
+  const share = (hashes, change = {}) => {
+    const items = Object.fromEntries(Object.entries(names).map(([hash, name]) => [hash, {
+      hash: Number(hash), name, categoryId: 'subclass-aspect', definitionType: 'DestinyInventoryItemDefinition',
+      ...change[hash],
+    }]))
+    for (const item of Object.values(inventory)) item.perks = hashes.includes(item.hash) ? [{ perkHash: 100 }] : []
+    return associateSandbox(items, inventory, { 100: { hash: 100 } })
+  }
+  const pair = share([1, 2])
+  assert.deepEqual([pair.aliases, pair.conflicts], [{ 100: 2 }, {}])
+  assert.deepEqual(pair.report.ambiguous, [{ sandboxPerkHash: 100, itemHashes: [1, 2], selected: 2 }])
+  assert.deepEqual(share([1, 2, 5]).aliases, { 100: 2 })
+  // No normal version, two of them, or an ability of another name or category: nobody gets it.
+  for (const hashes of [[1, 5], [1, 3], [1, 2, 4], [1, 2, 3]]) {
+    assert.deepEqual([share(hashes).aliases, share(hashes).conflicts], [{}, { 100: hashes }])
+  }
+  assert.deepEqual(share([1, 2], { 1: { categoryId: 'subclass-melee' } }).conflicts, { 100: [1, 2] })
+  // A base and its enhanced version keep their own rule.
+  assert.deepEqual(share([2, 4], { 4: { baseHash: 2 } }).conflicts, { 100: [2, 4] })
+})
+
 test('a shared base effect canonicalises frame owners and the enhanced pairing endpoint', () => {
   const inventory = byHash(plug(1, 'Frame'), plug(2, ' Frame '), plug(3, 'Enhanced frame'), plug(4, 'Frame'))
   const items = Object.fromEntries([1, 2, 3, 4].map(hash => [hash, {

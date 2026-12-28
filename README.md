@@ -123,7 +123,10 @@ export its shared text under every member hash with that member's manifest facts
 Selected inventory tooltips retain all nonzero `perks[].perkHash` values in
 `sandboxPerkHashes`. Valid sandbox definitions become aliases, **not categories,
 associations, or separate tooltips**. When multiple selected items share a sandbox
-hash, a plug item wins over a non-plug, then the lowest inventory hash wins.
+hash, none of them gets it (`sandboxConflicts.json`), with three exceptions: they are one
+frame group, a base and its enhanced versions (if each of those also has an effect of its own),
+or a normal ability and its Prismatic copies. Then the frame, the base, or the normal ability
+gets it.
 All candidates and the chosen owner are recorded in coverage; authored per-item
 differences cannot all be represented by one shared alias. Unselected manifest
 items (weapons, quests, cosmetics, etc.) do not create new tooltips just because
