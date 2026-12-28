@@ -1147,6 +1147,21 @@ test('a Prismatic subclass gives its abilities and the grenade of its Transcende
   assert.deepEqual([...data[3].appearsOn], ['Hunter Subclass'])
 })
 
+test('a Prismatic subclass gives its supers and aspects, whose types and socket category are its own', () => {
+  const inventory = byHash(plug(1, 'Thundercrash', 'Arc Super | Light Ability'), plug(2, 'Thundercrash', 'Super Ability'),
+    plug(3, 'Knockout', 'Arc Aspect | Light Ability'), plug(4, 'Empty Aspect Socket', ''), plug(5, 'Other', 'Shader'))
+  const prismatic = { hash: 100, itemTypeDisplayName: 'Titan Subclass', sockets: {
+    socketCategories: [
+      { socketCategoryHash: 457473665, socketIndexes: [0, 1, 4] },
+      { socketCategoryHash: 2047681910, socketIndexes: [2, 3] },
+    ],
+    socketEntries: [socket(1), socket(2), socket(3), socket(4), socket(5)],
+  } }
+  const data = subclass(inventory, {}, [prismatic])
+  assert.deepEqual(Object.values(data).map(({ hash, type }) => [hash, type]),
+    [[1, 'Subclass Super'], [2, 'Subclass Super'], [3, 'Subclass Aspect']])
+})
+
 test('names generation never fails the run: bad metadata or a failing language keeps the previous files', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'names-'))
   fs.writeFileSync(path.join(dir, 'de.json'), 'previous\n')

@@ -47,7 +47,8 @@ export const subclass = (
       (socketCategory) => 
         socketCategory.socketCategoryHash === SocketCategoryEnums.aspectsIkora ||
         socketCategory.socketCategoryHash === SocketCategoryEnums.aspectsStranger ||
-        socketCategory.socketCategoryHash === SocketCategoryEnums.aspectsNeomuna
+        socketCategory.socketCategoryHash === SocketCategoryEnums.aspectsNeomuna ||
+        socketCategory.socketCategoryHash === SocketCategoryEnums.aspectsTraveler
     )
     const fragmentsCategory = subclassSockets.socketCategories.find(
       (socketCategory) => 
@@ -86,7 +87,8 @@ export const subclass = (
       perkArr.forEach((hash) => {
         const perk = inventoryItems[hash]
 
-        if (perk.itemTypeDisplayName === 'Super Ability') {
+        // "Super Ability", or on a Prismatic subclass for example "Arc Super | Light Ability"
+        if (perk.itemTypeDisplayName?.includes('Super')) {
           addData(subclass, perk, 'Subclass Super')
         }
       })
