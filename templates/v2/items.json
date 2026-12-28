@@ -3236,6 +3236,15 @@
    300203516
   ]
  },
+ "275534325": {
+  "hash": 275534325,
+  "name": "Electrified Snare",
+  "icon": "/common/destiny2_content/icons/9aba9869bd8266696a1fdad190a65b4c.jpg",
+  "categoryId": "grenade-ability",
+  "inGameDescription": "[Grenade]  : Throw an explosive device energized with [Strand] Strand matter and [Arc] Arc energy that detonates in a supercharged suspending burst. The suspended target takes heavy damage over time and chains jolting lightning to any nearby targets.",
+  "definitionType": "DestinyInventoryItemDefinition",
+  "plugCategoryHash": 2370651390
+ },
  "275904576": {
   "hash": 275904576,
   "name": "Ultimate Glimmer Booster",
@@ -10711,6 +10720,15 @@
    2029562020
   ]
  },
+ "1005476557": {
+  "hash": 1005476557,
+  "name": "Hailfire Spike",
+  "icon": "/common/destiny2_content/icons/3c5212d88869db30df6236cfd5e59a19.jpg",
+  "categoryId": "grenade-ability",
+  "inGameDescription": "[Grenade]  : Throw a device charged with [Stasis] Stasis matter and [Solar] Solar energy that attaches to surfaces or targets, then erupts into a slowing storm. After a short duration, the device ignites, creating a deadly scorching cyclone.",
+  "definitionType": "DestinyInventoryItemDefinition",
+  "plugCategoryHash": 418351300
+ },
  "1008128453": {
   "hash": 1008128453,
   "name": "Cornered",
@@ -14428,6 +14446,15 @@
    3469836202,
    3769845897
   ]
+ },
+ "1324853482": {
+  "hash": 1324853482,
+  "name": "Freezing Singularity",
+  "icon": "/common/destiny2_content/icons/6d0151b4c04668eb6272dc58ecacc3aa.jpg",
+  "categoryId": "grenade-ability",
+  "inGameDescription": "[Grenade]  : Throw a mass of [Void] Void energy and [Stasis] Stasis matter. On impact, deploys a miniature black hole orbited by a slowing field. After a short duration, the black hole implodes, suppressing and dealing heavy damage to all nearby targets.",
+  "definitionType": "DestinyInventoryItemDefinition",
+  "plugCategoryHash": 1341484747
  },
  "1327961177": {
   "hash": 1327961177,
