@@ -592,6 +592,26 @@
   },
   {
    "kind": "S",
+   "canonical": 83039192,
+   "members": [
+    83039192,
+    790664814
+   ],
+   "basis": {
+    "name": "Hellion",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "83039192": [],
+    "790664814": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 84503918,
    "members": [
     84503918,
@@ -651,6 +671,46 @@
    "weapons": {
     "96682422": [],
     "967052942": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 119041298,
+   "members": [
+    119041298,
+    2529942644
+   ],
+   "basis": {
+    "name": "Thundercrash",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "119041298": [],
+    "2529942644": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 187655374,
+   "members": [
+    187655374,
+    2835214900
+   ],
+   "basis": {
+    "name": "Stylish Executioner",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "187655374": [],
+    "2835214900": []
    }
   },
   {
@@ -1455,6 +1515,26 @@
   },
   {
    "kind": "S",
+   "canonical": 262821317,
+   "members": [
+    262821317,
+    790664810
+   ],
+   "basis": {
+    "name": "Weaver's Call",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": true,
+   "weapons": {
+    "262821317": [],
+    "790664810": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 266130437,
    "members": [
     266130437,
@@ -1814,6 +1894,26 @@
       "name": "Graviton Spike"
      }
     ]
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 375052468,
+   "members": [
+    375052468,
+    2370269390
+   ],
+   "basis": {
+    "name": "Golden Gun: Marksman",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "375052468": [],
+    "2370269390": []
    }
   },
   {
@@ -3074,6 +3174,66 @@
      }
     ],
     "2060213237": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 790664812,
+   "members": [
+    790664812,
+    1293395730
+   ],
+   "basis": {
+    "name": "Lightning Surge",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "790664812": [],
+    "1293395730": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 790664813,
+   "members": [
+    790664813,
+    2642597904
+   ],
+   "basis": {
+    "name": "Bleak Watcher",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "790664813": [],
+    "2642597904": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 790664815,
+   "members": [
+    790664815,
+    2321824284
+   ],
+   "basis": {
+    "name": "Feed the Void",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "790664815": [],
+    "2321824284": []
    }
   },
   {
@@ -6217,6 +6377,26 @@
   },
   {
    "kind": "S",
+   "canonical": 988980152,
+   "members": [
+    988980152,
+    1262901525
+   ],
+   "basis": {
+    "name": "Drengr's Lash",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "988980152": [],
+    "1262901525": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 1016030582,
    "members": [
     1016030582,
@@ -6317,6 +6497,26 @@
    "weapons": {
     "1044888195": [],
     "3160387771": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1081893460,
+   "members": [
+    1081893460,
+    1869939007
+   ],
+   "basis": {
+    "name": "Stormtrance",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1081893460": [],
+    "1869939007": []
    }
   },
   {
@@ -7494,6 +7694,28 @@
   },
   {
    "kind": "S",
+   "canonical": 1190101211,
+   "members": [
+    1190101211,
+    1396318109,
+    3696633656
+   ],
+   "basis": {
+    "name": "Transcendence",
+    "categoryId": "class-ability",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1190101211": [],
+    "1396318109": [],
+    "3696633656": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 1193713026,
    "members": [
     1193713026,
@@ -7614,6 +7836,86 @@
    "weapons": {
     "1262438062": [],
     "2325151798": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1262901520,
+   "members": [
+    1262901520,
+    2984351206
+   ],
+   "basis": {
+    "name": "Consecration",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": true,
+   "weapons": {
+    "1262901520": [],
+    "2984351206": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1262901521,
+   "members": [
+    1262901521,
+    1602994571
+   ],
+   "basis": {
+    "name": "Unbreakable",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1262901521": [],
+    "1602994571": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1262901522,
+   "members": [
+    1262901522,
+    3866705246
+   ],
+   "basis": {
+    "name": "Diamond Lance",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1262901522": [],
+    "3866705246": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1262901523,
+   "members": [
+    1262901523,
+    1656549674
+   ],
+   "basis": {
+    "name": "Knockout",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1262901523": [],
+    "1656549674": []
    }
   },
   {
@@ -14304,6 +14606,26 @@
   },
   {
    "kind": "S",
+   "canonical": 1656118682,
+   "members": [
+    1656118682,
+    1869939004
+   ],
+   "basis": {
+    "name": "Nova Bomb: Cataclysm",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1656118682": [],
+    "1869939004": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 1669792723,
    "members": [
     1669792723,
@@ -15562,6 +15884,66 @@
       "name": "Qua Vinctus IV"
      }
     ]
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1869939001,
+   "members": [
+    1869939001,
+    1885339915
+   ],
+   "basis": {
+    "name": "Needlestorm",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1869939001": [],
+    "1885339915": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1869939005,
+   "members": [
+    1869939005,
+    2274196884
+   ],
+   "basis": {
+    "name": "Song of Flame",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1869939005": [],
+    "2274196884": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 1869939006,
+   "members": [
+    1869939006,
+    3683904166
+   ],
+   "basis": {
+    "name": "Winter's Wrath",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "1869939006": [],
+    "3683904166": []
    }
   },
   {
@@ -18403,6 +18785,26 @@
   },
   {
    "kind": "S",
+   "canonical": 2021620139,
+   "members": [
+    2021620139,
+    2529942645
+   ],
+   "basis": {
+    "name": "Glacial Quake",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2021620139": [],
+    "2529942645": []
+   }
+  },
+  {
+   "kind": "S",
    "canonical": 2031584061,
    "members": [
     2031584061,
@@ -19026,6 +19428,86 @@
    "weapons": {
     "2344320972": [],
     "4232817863": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2370269384,
+   "members": [
+    2370269384,
+    2463983862
+   ],
+   "basis": {
+    "name": "Silkstrike",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2370269384": [],
+    "2463983862": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2370269388,
+   "members": [
+    2370269388,
+    3769507635
+   ],
+   "basis": {
+    "name": "Storm's Edge",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2370269388": [],
+    "3769507635": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2370269389,
+   "members": [
+    2370269389,
+    2722573683
+   ],
+   "basis": {
+    "name": "Shadowshot: Deadfall",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2370269389": [],
+    "2722573683": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2370269391,
+   "members": [
+    2370269391,
+    2625980631
+   ],
+   "basis": {
+    "name": "Silence and Squall",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2370269391": [],
+    "2625980631": []
    }
   },
   {
@@ -23312,6 +23794,66 @@
    "weapons": {
     "2526922422": [],
     "2921714558": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2529942642,
+   "members": [
+    2529942642,
+    3574662354
+   ],
+   "basis": {
+    "name": "Bladefury",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2529942642": [],
+    "3574662354": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2529942646,
+   "members": [
+    2529942646,
+    4260353955
+   ],
+   "basis": {
+    "name": "Twilight Arsenal",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2529942646": [],
+    "4260353955": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2529942647,
+   "members": [
+    2529942647,
+    2747500761
+   ],
+   "basis": {
+    "name": "Hammer of Sol",
+    "categoryId": "super",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2529942647": [],
+    "2747500761": []
    }
   },
   {
@@ -28537,6 +29079,86 @@
    "weapons": {
     "2805854721": [],
     "3581696649": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2835214897,
+   "members": [
+    2835214897,
+    4249729125
+   ],
+   "basis": {
+    "name": "Threaded Specter",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": false,
+   "weapons": {
+    "2835214897": [],
+    "4249729125": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2835214901,
+   "members": [
+    2835214901,
+    4194622039
+   ],
+   "basis": {
+    "name": "Ascension",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": true,
+   "weapons": {
+    "2835214901": [],
+    "4194622039": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2835214902,
+   "members": [
+    2835214902,
+    2934767477
+   ],
+   "basis": {
+    "name": "Winter's Shroud",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": true,
+   "weapons": {
+    "2835214902": [],
+    "2934767477": []
+   }
+  },
+  {
+   "kind": "S",
+   "canonical": 2835214903,
+   "members": [
+    2835214903,
+    3066103996
+   ],
+   "basis": {
+    "name": "Gunpowder Gamble",
+    "categoryId": "aspect",
+    "isEnhanced": false,
+    "exotic": false
+   },
+   "descriptionDiff": "identical",
+   "statsDiff": true,
+   "weapons": {
+    "2835214903": [],
+    "3066103996": []
    }
   },
   {
